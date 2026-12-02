@@ -54,7 +54,7 @@ function cargarConfigs(): Promise<Configs> {
   return enCurso;
 }
 
-const SIN_VIAS = viasDeRecarga(null, false, false);
+const SIN_VIAS = viasDeRecarga(null, false, false, false);
 
 export function useViasDeRecarga(): ViasDeRecarga {
   const features = useTiendaFeatures();
@@ -94,5 +94,6 @@ export function useViasDeRecarga(): ViasDeRecarga {
     configs?.binance ?? null,
     configs?.reportado ?? false,
     features.recargaSaldoEnabled,
+    features.binancePayEnabled,
   );
 }

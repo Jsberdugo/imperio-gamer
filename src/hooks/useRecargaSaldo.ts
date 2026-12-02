@@ -81,6 +81,7 @@ export function useRecargaSaldo() {
     configBinance,
     reportadoAbierto,
     features.recargaSaldoEnabled,
+    features.binancePayEnabled,
   );
   const binanceDisponible = vias.binance;
   const hayAlgunaVia = vias.hay;

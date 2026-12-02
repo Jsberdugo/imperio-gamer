@@ -18,7 +18,7 @@ import {
 } from "./tokenRecharges";
 
 export type ViasDeRecarga = {
-  /** Recargar por Binance (automático). Respeta el interruptor maestro. */
+  /** Recargar por Binance (automático). Respeta el interruptor maestro y `binancePayEnabled`. */
   binance: boolean;
   /** Transferir por fuera y reportarlo con su comprobante. */
   reportado: boolean;
@@ -32,8 +32,16 @@ export function viasDeRecarga(
   config: TokenRechargeConfig | null | undefined,
   reportadoAceptado: boolean | null | undefined,
   whatsappAceptado: boolean | null | undefined,
+  /**
+   * La feature `binancePayEnabled` de la tienda (GET /config).
+   *
+   * 🔴 El protocolo pide las TRES cosas para la via Binance: `dispo`, el maestro
+   * `binanceHabilitado` y esta feature. Sin ella, una tienda con Binance apagado seguia
+   * ofreciendo recargar saldo por Binance y el cliente chocaba con el backend.
+   */
+  binancePayEnabled: boolean,
 ): ViasDeRecarga {
-  const binance = recargaBinanceHabilitada(config);
+  const binance = binancePayEnabled && recargaBinanceHabilitada(config);
   const reportado = reportadoAceptado === true;
   const whatsapp = whatsappAceptado === true;
   return { binance, reportado, whatsapp, hay: binance || reportado || whatsapp };

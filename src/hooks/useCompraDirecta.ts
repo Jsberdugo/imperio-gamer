@@ -267,6 +267,7 @@ export function useCompraDirecta(habilitado: boolean): EstadoCompraDirecta {
       configRecarga,
       reportadoAbierto,
       features.recargaSaldoEnabled,
+      features.binancePayEnabled,
     ).hay,
     confirmar,
     cancelar,
