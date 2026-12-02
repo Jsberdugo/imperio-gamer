@@ -1,0 +1,37 @@
+#!/bin/sh
+# pre-commit — guard anti-fuga (todos los repos).
+# Bloquea commitear archivos .env y secretos evidentes. Rapido (sin tests).
+# Ver "Pruebas anti-exploit" en el CLAUDE.md global.
+# Saltarlo en un caso legitimo puntual: git commit --no-verify (evitalo).
+
+envfiles=$(git diff --cached --name-only --diff-filter=ACM | while IFS= read -r f; do
+  b=${f##*/}
+  case "$b" in
+    .env|.env.*)
+      case "$b" in
+        *.example|*.sample|*.template) ;;
+        *) printf '%s\n' "$f" ;;
+      esac ;;
+  esac
+done)
+
+added=$(git diff --cached --diff-filter=ACM -U0 | grep -E '^\+' | grep -Ev '^\+\+\+' || true)
+# Solo patrones de FP casi nula: bloques de clave privada y access keys de AWS.
+secrets=$(printf '%s\n' "$added" | grep -En 'BEGIN [A-Z ]*PRIVATE KEY|AKIA[0-9A-Z]{16}' || true)
+
+if [ -n "$envfiles" ] || [ -n "$secrets" ]; then
+  echo "--------------------------------------------------"
+  echo " COMMIT BLOQUEADO (pre-commit): posible fuga."
+  if [ -n "$envfiles" ]; then
+    echo " Archivos .env staged (no se commitean):"
+    printf '   - %s\n' $envfiles
+  fi
+  if [ -n "$secrets" ]; then
+    echo " Secretos en el diff:"
+    printf '%s\n' "$secrets" | sed 's/^/   /'
+  fi
+  echo " Sacalos del staging (git restore --staged <archivo>) y reintenta."
+  echo "--------------------------------------------------"
+  exit 1
+fi
+exit 0

@@ -1,5 +1,6 @@
 // src/lib/products.ts
-import { publicClient, type ApiOk } from "./http";
+import { headersSesionOpcional, publicClient, type ApiOk } from "./http";
+import type { ProductOffer } from "./offers";
 
 export interface Product {
   id: string;
@@ -16,6 +17,17 @@ export interface Product {
 
   minimoCompra?: number;
   minimoInventario?: number;
+
+  /**
+   * La oferta VIVA de este producto en esta tienda, o null.
+   *
+   * ⚠️ Es para MOSTRAR: el precio que se cobra lo resuelve el backend otra vez dentro
+   * de la compra, fresco y con lock de cupos. Puede venir hasta 30 s desactualizada.
+   *
+   * ⚠️ Opcional: contra un backend sin desplegar llega `undefined` y la tienda pinta
+   * el precio de lista, que es exactamente lo que se cobra.
+   */
+  oferta?: ProductOffer | null;
 }
 
 const PRODUCT_PRIORITY = [
@@ -89,28 +101,37 @@ function applyPrioritySort(items: Product[]) {
 }
 
 export async function getAllProducts(): Promise<Product[]> {
-  const res = await publicClient.get<ApiOk<Product[]>>("/products");
+  const res = await publicClient.get<ApiOk<Product[]>>("/products", {
+    headers: headersSesionOpcional(),
+  });
   return applyPrioritySort(res.data.data);
 }
 
 export async function getAvailableProducts(): Promise<Product[]> {
-  const res = await publicClient.get<ApiOk<Product[]>>("/products/disponibles");
+  const res = await publicClient.get<ApiOk<Product[]>>("/products/disponibles", {
+    headers: headersSesionOpcional(),
+  });
   return applyPrioritySort(res.data.data);
 }
 
 export async function getProductsByGroup(grupo: string): Promise<Product[]> {
   const res = await publicClient.get<ApiOk<Product[]>>(
-    `/products/grupo/${encodeURIComponent(grupo)}`
+    `/products/grupo/${encodeURIComponent(grupo)}`,
+    { headers: headersSesionOpcional() },
   );
   return applyPrioritySort(res.data.data);
 }
 
 export async function getProductById(id: string): Promise<Product> {
-  const res = await publicClient.get<ApiOk<Product>>(`/products/${id}`);
+  const res = await publicClient.get<ApiOk<Product>>(`/products/${id}`, {
+    headers: headersSesionOpcional(),
+  });
   return res.data.data;
 }
 
 export async function getHotProducts(): Promise<Product[]> {
-  const res = await publicClient.get<ApiOk<Product[]>>("/products/hot/only");
+  const res = await publicClient.get<ApiOk<Product[]>>("/products/hot/only", {
+    headers: headersSesionOpcional(),
+  });
   return applyPrioritySort(res.data.data);
 }

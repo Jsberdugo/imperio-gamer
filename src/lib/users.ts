@@ -80,7 +80,47 @@ export async function updateClient(id: string, payload: EditClientPayload): Prom
   return res.data.data;
 }
 
-export async function getMyTokenTopups(): Promise<TokenTopupLog[]> {
-  const res = await authClient.get<ApiOk<any>>(`/users/me-cliente/token-topups?_=${Date.now()}`);
-  return normalizeTokenTopups(res.data.data);
+export interface PaginatedResult<T> {
+  items: T[];
+  meta: { total: number; page: number; limit: number; pageCount: number };
+}
+
+/** Bloque de fecha por presets que acepta el backend. Los cortes de día, mes y año los
+ *  calcula el SERVIDOR en hora Caracas: el navegador del cliente puede estar en otra zona. */
+export interface DateRangeQuery {
+  preset?: "todas" | "hoy" | "ayer" | "especifico" | "mes" | "anio" | "rango";
+  /** preset=especifico → YYYY-MM-DD */
+  day?: string;
+  /** preset=mes → YYYY-MM */
+  month?: string;
+  /** preset=anio → YYYY */
+  anio?: string;
+  /** preset=rango → YYYY-MM-DD */
+  from?: string;
+  to?: string;
+}
+
+export type TokenTopupsQuery = DateRangeQuery & {
+  page?: number;
+  limit?: number;
+};
+
+/** Historial de saldo del cliente. Pagina y filtra en el backend; los montos negativos
+ *  ya no vienen en la respuesta (los descarta el servidor). */
+export async function getMyTokenTopups(
+  query: TokenTopupsQuery = {},
+): Promise<PaginatedResult<TokenTopupLog>> {
+  const res = await authClient.get<ApiOk<any>>(`/users/me-cliente/token-topups`, {
+    params: { _: Date.now(), ...query },
+  });
+  const raw = res.data.data;
+  return {
+    items: normalizeTokenTopups(raw?.items),
+    meta: {
+      total: Number(raw?.meta?.total ?? 0),
+      page: Number(raw?.meta?.page ?? 1),
+      limit: Number(raw?.meta?.limit ?? 20),
+      pageCount: Number(raw?.meta?.pageCount ?? 1),
+    },
+  };
 }

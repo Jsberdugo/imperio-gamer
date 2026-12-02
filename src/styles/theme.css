@@ -2,43 +2,47 @@
 
 :root {
   --font-size: 16px;
-  --background: #090b0f;
-  --foreground: #f0ede6;
-  --card: #10141c;
-  --card-foreground: #f0ede6;
-  --popover: #10141c;
-  --popover-foreground: #f0ede6;
-  --primary: #d4a843;
-  --primary-foreground: #0a0c10;
-  --secondary: #161b26;
-  --secondary-foreground: #f0ede6;
-  --muted: #1a1f2e;
-  --muted-foreground: #8a8fa0;
-  --accent: #18a554;
+  --background: #0a0d1a;
+  --foreground: #ffffff;
+  --card: #1a1f35;
+  --card-foreground: #ffffff;
+  --popover: #1a1f35;
+  --popover-foreground: #ffffff;
+  --primary: #8b1a1a;
+  --primary-foreground: #ffffff;
+  --secondary: #1e3a5f;
+  --secondary-foreground: #ffffff;
+  --muted: #2a2f45;
+  --muted-foreground: #a0a5b8;
+  --accent: #dc2626;
   --accent-foreground: #ffffff;
   --destructive: #d4183d;
   --destructive-foreground: #ffffff;
-  --border: rgba(212, 168, 67, 0.15);
+  --border: rgba(255, 255, 255, 0.1);
   --input: transparent;
-  --input-background: #161b26;
-  --switch-background: #2a3040;
-  --font-weight-medium: 600;
+  --input-background: #1a1f35;
+  --switch-background: #cbced4;
+  --font-weight-medium: 500;
   --font-weight-normal: 400;
-  --ring: #d4a843;
+  --ring: #dc2626;
   --chart-1: oklch(0.646 0.222 41.116);
   --chart-2: oklch(0.6 0.118 184.704);
   --chart-3: oklch(0.398 0.07 227.392);
   --chart-4: oklch(0.828 0.189 84.429);
   --chart-5: oklch(0.769 0.188 70.08);
   --radius: 0.625rem;
-  --sidebar: oklch(0.985 0 0);
-  --sidebar-foreground: oklch(0.145 0 0);
-  --sidebar-primary: #030213;
-  --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.97 0 0);
-  --sidebar-accent-foreground: oklch(0.205 0 0);
-  --sidebar-border: oklch(0.922 0 0);
-  --sidebar-ring: oklch(0.708 0 0);
+  --sidebar: #0a0d1a;
+  --sidebar-foreground: #ffffff;
+  --sidebar-primary: #8b1a1a;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #1a1f35;
+  --sidebar-accent-foreground: #ffffff;
+  --sidebar-border: rgba(255, 255, 255, 0.1);
+  --sidebar-ring: #dc2626;
+  
+  --dark-red: #8b1a1a;
+  --light-red: #dc2626;
+  --dark-blue: #1e3a5f;
 }
 
 .dark {

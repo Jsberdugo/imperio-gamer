@@ -1,0 +1,3 @@
+# Los hooks son scripts de shell. Si git los convierte a CRLF, en un clon nuevo
+# fallan con "bad interpreter" y dejan de proteger. Forzar LF siempre.
+.githooks/** text eol=lf

@@ -1,0 +1,30 @@
+#!/bin/sh
+# pre-push — suite de seguridad (solo repos con .githooks/security-tests.txt).
+# Corre SOLO los specs de regresion de seguridad listados, no la suite completa.
+# Un push tolera esto; un commit no (por eso va aca y no en pre-commit).
+# Ver "Pruebas anti-exploit" en el CLAUDE.md global.
+
+root=$(git rev-parse --show-toplevel) || exit 0
+list="$root/.githooks/security-tests.txt"
+[ -f "$list" ] || exit 0
+
+specs=$(grep -vE '^[[:space:]]*(#|$)' "$list" || true)
+[ -z "$specs" ] && exit 0
+
+cd "$root" || exit 1
+echo ">> Suite de seguridad (pre-push)..."
+
+if [ -x node_modules/.bin/jest ]; then
+  JEST="node_modules/.bin/jest"
+else
+  JEST="npx jest"
+fi
+
+if ! $JEST $specs --silent; then
+  echo "--------------------------------------------------"
+  echo " PUSH BLOQUEADO (pre-push): la suite de seguridad fallo."
+  echo " Un agujero conocido volvio a abrirse. Arreglalo; no uses --no-verify."
+  echo "--------------------------------------------------"
+  exit 1
+fi
+exit 0
