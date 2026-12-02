@@ -9,15 +9,17 @@ import {
   Mail,
   RefreshCw,
   User,
+  Briefcase,
 } from "lucide-react";
+import { DistributorForm } from "./DistributorForm";
 import { GoogleIcon } from "../ui/GoogleIcon";
 
 /* ──────────────────────────────────────────────────────────────
    AUTH PANEL
 ────────────────────────────────────────────────────────────── */
-export type AuthView = "login" | "register" | "forgot";
-export function AuthPanel({ onLogin }: { onLogin: () => void }) {
-  const [view, setView] = useState<AuthView>("login");
+export type AuthView = "login" | "register" | "forgot" | "distribuidor";
+export function AuthPanel({ onLogin, initialView = "login" }: { onLogin: () => void; initialView?: AuthView }) {
+  const [view, setView] = useState<AuthView>(initialView);
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [name, setName] = useState("");
@@ -82,17 +84,23 @@ export function AuthPanel({ onLogin }: { onLogin: () => void }) {
               ? "Iniciar Sesión"
               : view === "register"
                 ? "Crear Cuenta"
-                : "Recuperar Contraseña"}
+                : view === "distribuidor"
+                  ? "Ser Distribuidor"
+                  : "Recuperar Contraseña"}
           </h2>
           <p className="text-sm text-muted-foreground mt-1">
             {view === "login"
               ? "Accede a tu cuenta mayorista"
               : view === "register"
                 ? "Únete a Imperio Gamer hoy"
-                : "Te enviaremos instrucciones por correo"}
+                : view === "distribuidor"
+                  ? "Completa los datos de tu negocio y envía la solicitud"
+                  : "Te enviaremos instrucciones por correo"}
           </p>
         </div>
-        {view === "forgot" && sent ? (
+        {view === "distribuidor" ? (
+          <DistributorForm onDone={() => setView("login")} />
+        ) : view === "forgot" && sent ? (
           <div className="text-center py-6">
             <div
               className="w-14 h-14 rounded-full flex items-center justify-center mx-auto mb-4"
@@ -245,16 +253,17 @@ export function AuthPanel({ onLogin }: { onLogin: () => void }) {
               </>
             )}
             {view === "login" && (
-              <p className="text-center text-sm text-muted-foreground pt-1">
-                ¿No tienes cuenta?{" "}
+              <div className="pt-1 space-y-3 text-center">
+                <p className="text-sm text-muted-foreground">¿Quieres ser distribuidor?</p>
                 <button
                   type="button"
-                  onClick={() => setView("register")}
-                  className="font-semibold"
-                  style={{ color: "#d4a843" }}>
-                  Regístrate gratis
+                  onClick={() => setView("distribuidor")}
+                  className="w-full flex items-center justify-center gap-2 py-3 rounded-xl text-sm font-semibold transition-all hover:brightness-110"
+                  style={{ color: "#d4a843", border: "1px solid rgba(212,168,67,0.6)", background: "rgba(212,168,67,0.06)" }}>
+                  <Briefcase className="w-4 h-4" />
+                  Ser distribuidor
                 </button>
-              </p>
+              </div>
             )}
             {view === "register" && (
               <p className="text-center text-sm text-muted-foreground">

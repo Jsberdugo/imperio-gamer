@@ -20,11 +20,10 @@ export function TransactionsTable({
   return (
     <>
       <div
-        className="rounded-2xl overflow-hidden"
-        style={{ border: "1px solid rgba(212,168,67,0.18)" }}>
+        className="rounded-2xl overflow-hidden">
         {/* desktop */}
         <div className="hidden sm:block overflow-x-auto">
-          <table className="w-full">
+          <table className="w-full border-separate" style={{ borderSpacing: "0 6px" }}>
             <thead>
               <tr
                 style={{
@@ -37,6 +36,7 @@ export function TransactionsTable({
                   "Descripción",
                   "Fecha",
                   "Monto",
+                  "Saldo restante",
                   "Estado",
                   "",
                 ].map((h) => (
@@ -50,25 +50,28 @@ export function TransactionsTable({
               </tr>
             </thead>
             <tbody>
-              {transactions.map((tx, i) => (
+              {transactions.map((tx) => (
                 <tr
                   key={tx.id}
-                  className="transition-colors duration-150 hover:bg-secondary/40"
+                  className="transition-colors duration-150 hover:brightness-110 [&>td]:border-y [&>td:first-child]:border-l [&>td:first-child]:rounded-l-xl [&>td:last-child]:border-r [&>td:last-child]:rounded-r-xl"
                   style={{
                     background:
-                      i % 2 === 0
-                        ? "rgba(16,20,28,0.85)"
-                        : "rgba(13,16,24,0.85)",
-                    borderBottom: "1px solid rgba(212,168,67,0.06)",
+                      tx.type === "compra"
+                        ? "rgba(212,168,67,0.07)"
+                        : "rgba(16,20,28,0.85)",
+                    ["--row-border" as string]:
+                      tx.type === "compra"
+                        ? "rgba(212,168,67,0.45)"
+                        : "rgba(212,168,67,0.06)",
                   }}>
-                  <td className="px-4 py-3.5">
+                  <td className="px-4 py-3.5" style={{ borderColor: "var(--row-border)" }}>
                     <span
                       className="text-xs font-mono font-medium"
                       style={{ color: "#d4a843" }}>
                       {tx.id}
                     </span>
                   </td>
-                  <td className="px-4 py-3.5">
+                  <td className="px-4 py-3.5" style={{ borderColor: "var(--row-border)" }}>
                     {tx.type === "recarga" ? (
                       <span
                         className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-bold"
@@ -93,7 +96,7 @@ export function TransactionsTable({
                       </span>
                     )}
                   </td>
-                  <td className="px-4 py-3.5">
+                  <td className="px-4 py-3.5" style={{ borderColor: "var(--row-border)" }}>
                     <span className="text-sm">
                       {tx.type === "recarga"
                         ? "Recarga de saldo"
@@ -105,12 +108,12 @@ export function TransactionsTable({
                       </p>
                     )}
                   </td>
-                  <td className="px-4 py-3.5">
+                  <td className="px-4 py-3.5" style={{ borderColor: "var(--row-border)" }}>
                     <span className="text-sm text-muted-foreground">
                       {tx.date}
                     </span>
                   </td>
-                  <td className="px-4 py-3.5">
+                  <td className="px-4 py-3.5" style={{ borderColor: "var(--row-border)" }}>
                     <span
                       className="text-sm font-semibold font-mono"
                       style={{
@@ -119,10 +122,15 @@ export function TransactionsTable({
                       {tx.type === "recarga" ? `+${tx.amount}` : tx.amount}
                     </span>
                   </td>
-                  <td className="px-4 py-3.5">
+                  <td className="px-4 py-3.5" style={{ borderColor: "var(--row-border)" }}>
+                    <span className="text-sm font-semibold font-mono">
+                      {tx.balanceAfter !== undefined ? `$${tx.balanceAfter.toFixed(2)}` : "—"}
+                    </span>
+                  </td>
+                  <td className="px-4 py-3.5" style={{ borderColor: "var(--row-border)" }}>
                     <StatusBadge status={tx.status} />
                   </td>
-                  <td className="px-4 py-3.5">
+                  <td className="px-4 py-3.5" style={{ borderColor: "var(--row-border)" }}>
                     {tx.type === "compra" && tx.status === "Completado" && (
                       <div className="flex items-center gap-1.5">
                         <button
@@ -164,13 +172,15 @@ export function TransactionsTable({
 
         {/* mobile */}
         <div
-          className="sm:hidden divide-y"
-          style={{ borderColor: "rgba(212,168,67,0.08)" }}>
+          className="sm:hidden">
           {transactions.map((tx) => (
             <div
               key={tx.id}
-              className="p-4 space-y-2"
-              style={{ background: "rgba(16,20,28,0.9)" }}>
+              className="p-4 space-y-2 rounded-xl mb-2"
+              style={{
+                background: tx.type === "compra" ? "rgba(212,168,67,0.07)" : "rgba(16,20,28,0.9)",
+                border: `1px solid ${tx.type === "compra" ? "rgba(212,168,67,0.45)" : "rgba(212,168,67,0.08)"}`,
+              }}>
               <div className="flex items-center justify-between gap-2">
                 <span
                   className="text-xs font-mono font-medium"
@@ -207,7 +217,10 @@ export function TransactionsTable({
                   : (tx as PurchaseTx).product}
               </p>
               <div className="flex items-center justify-between">
-                <p className="text-xs text-muted-foreground">{tx.date}</p>
+                <p className="text-xs text-muted-foreground">
+                  {tx.date}
+                  {tx.balanceAfter !== undefined && ` · Saldo: $${tx.balanceAfter.toFixed(2)}`}
+                </p>
                 <p
                   className="text-sm font-semibold font-mono"
                   style={{

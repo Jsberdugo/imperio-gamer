@@ -2,11 +2,9 @@ import { useState, useRef } from "react";
 import {
   Wallet,
   RefreshCw,
-  ShoppingCart,
   History,
   Package,
   Zap,
-  Crown,
   Check,
   Bitcoin,
   User,
@@ -17,13 +15,16 @@ import { getTier } from "../utils/getTier";
 import { generateCode } from "../utils/generateCode";
 import { PRESET_AMOUNTS, INITIAL_TRANSACTIONS } from "../data/transactions";
 import { PendingPurchase, Receipt, Transaction } from "../types/transaction";
-import { ProductCard } from "../components/products/ProductCard";
 import { ReceiptView } from "../pages/ReceiptPage";
-import { TransactionsTable } from "../components/transactions/TransactionsTable";
+import { HistorySection } from "../components/transactions/HistorySection";
+import { CatalogSection } from "../components/products/CatalogSection";
+import { SupportChat } from "../components/layout/SupportChat";
 import { ConfirmPurchaseModal } from "../components/products/ConfirmPurchaseModal";
 import { ProfileSection } from "../components/profile/ProfileSection";
-import TierIcon from "../components/profile/TierIcon";
 import { PurchaseTx } from "../types/transaction";
+
+import { Header } from "../components/layout/Header";
+import { HeroBannerCarousel } from "../components/hero/HeroBannerCarousel";
 /* ──────────────────────────────────────────────────────────────
    DASHBOARD
 ────────────────────────────────────────────────────────────── */
@@ -37,6 +38,7 @@ export function Dashboard({
   onLogout,
   onLoginOpen,
   onLoginNav,
+  onDistributorNav,
 }: {
   loggedIn: boolean;
   username: string;
@@ -45,6 +47,7 @@ export function Dashboard({
   onLogout: () => void;
   onLoginOpen: (p: string) => void;
   onLoginNav: () => void;
+  onDistributorNav: () => void;
 }) {
   const [section, setSection] = useState<Section>("productos");
   const [selectedAmount, setSelectedAmount] = useState<number | null>(50);
@@ -106,6 +109,7 @@ export function Dashboard({
       amount: `$${total.toFixed(2)}`,
       amountNum: total,
       status: "Completado",
+      balanceAfter: balance - total,
       codes,
       category: product.category,
     };
@@ -135,131 +139,22 @@ export function Dashboard({
     <div
       className="min-h-screen flex flex-col"
       style={{ fontFamily: "'Inter', sans-serif" }}>
-      {/* NAV */}
-      <nav
-        className="sticky top-0 z-40 border-b border-border"
-        style={{
-          background: "rgba(9,11,15,0.88)",
-          backdropFilter: "blur(16px)",
-        }}>
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
-          <div className="flex items-center gap-2.5 shrink-0">
-            <div
-              className="w-8 h-8 rounded-lg flex items-center justify-center"
-              style={{ background: "linear-gradient(135deg,#d4a843,#a07020)" }}>
-              <Crown className="w-4 h-4 text-black" />
-            </div>
-            <span
-              className="text-lg font-bold tracking-wider uppercase hidden sm:block"
-              style={{
-                fontFamily: "'Rajdhani', sans-serif",
-                color: "#d4a843",
-              }}>
-              Imperio Gamer
-            </span>
-          </div>
-          <div className="hidden sm:flex items-center gap-1 flex-1 justify-center">
-            {navItems.map(([key, label, Icon]) => (
-              <button
-                key={key}
-                onClick={() => handleSectionChange(key)}
-                className="flex items-center gap-1.5 px-4 py-2 rounded-lg text-sm font-medium transition-all duration-200"
-                style={
-                  section === key && !receipt
-                    ? { background: "rgba(212,168,67,0.12)", color: "#d4a843" }
-                    : { color: "#8a8fa0" }
-                }>
-                <Icon className="w-4 h-4" />
-                {label}
-              </button>
-            ))}
-          </div>
-          <div className="flex items-center gap-2 shrink-0">
-            {loggedIn ? (
-              <>
-                <button
-                  onClick={scrollToBinance}
-                  className="flex items-center gap-1.5 px-3 py-1.5 rounded-full transition-all hover:brightness-110"
-                  title="Recargar saldo"
-                  style={{
-                    background: "rgba(24,165,84,0.12)",
-                    border: "1px solid rgba(24,165,84,0.3)",
-                  }}>
-                  <Wallet
-                    className="w-3.5 h-3.5"
-                    style={{ color: "#18a554" }}
-                  />
-                  <span
-                    className="text-sm font-bold font-mono"
-                    style={{ color: "#18a554" }}>
-                    ${balance.toFixed(2)}
-                  </span>
-                </button>
-                <button
-                  onClick={() => {
-                    setReceipt(null);
-                    setSection("perfil");
-                  }}
-                  className="flex items-center gap-2 px-3 py-1.5 rounded-full transition-all hover:brightness-110"
-                  style={{
-                    background: tier.bg,
-                    border: `1px solid ${tier.border}`,
-                  }}>
-                  <TierIcon tier={tier} size={16} />
-                  <span
-                    className="text-sm font-semibold hidden sm:block"
-                    style={{
-                      color: tier.color,
-                      fontFamily: "'Rajdhani', sans-serif",
-                    }}>
-                    {username}
-                  </span>
-                  <span
-                    className="text-xs font-bold hidden md:block"
-                    style={{
-                      color: tier.dimColor,
-                      fontFamily: "'Rajdhani', sans-serif",
-                    }}>
-                    {tier.name}
-                  </span>
-                </button>
-                <button
-                  onClick={onLogout}
-                  className="p-2 rounded-lg text-muted-foreground hover:text-foreground hover:bg-secondary transition-colors"
-                  title="Salir">
-                  <LogOut className="w-4 h-4" />
-                </button>
-              </>
-            ) : (
-              <button
-                onClick={onLoginNav}
-                className="flex items-center gap-2 px-4 py-1.5 rounded-lg text-sm font-semibold transition-all duration-200 hover:brightness-110 active:scale-95"
-                style={{
-                  background: "linear-gradient(135deg,#d4a843,#a07020)",
-                  color: "#0a0c10",
-                  fontFamily: "'Rajdhani', sans-serif",
-                }}>
-                <User className="w-4 h-4" />
-                Iniciar Sesión
-              </button>
-            )}
-          </div>
-        </div>
-        <div className="sm:hidden flex border-t border-border">
-          {navItems.map(([key, label, Icon]) => (
-            <button
-              key={key}
-              onClick={() => handleSectionChange(key)}
-              className="flex-1 flex flex-col items-center gap-1 py-2 text-xs font-medium transition-colors"
-              style={{
-                color: section === key && !receipt ? "#d4a843" : "#8a8fa0",
-              }}>
-              <Icon className="w-4 h-4" />
-              {label}
-            </button>
-          ))}
-        </div>
-      </nav>
+      <Header
+        navItems={navItems}
+        section={section}
+        receipt={receipt}
+        handleSectionChange={handleSectionChange}
+        loggedIn={loggedIn}
+        balance={balance}
+        scrollToBinance={scrollToBinance}
+        tier={tier}
+        username={username}
+        setReceipt={setReceipt}
+        setSection={setSection}
+        onLogout={onLogout}
+        onLoginNav={onLoginNav}
+        onDistributorNav={onDistributorNav}
+      />
 
       {/* CONTENT */}
       <main className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-8 space-y-8">
@@ -280,55 +175,20 @@ export function Dashboard({
 
         {/* PRODUCTOS */}
         {!receipt && section === "productos" && (
-          <div>
-            <div className="flex items-center justify-between mb-6 flex-wrap gap-3">
-              <div>
-                <h2
-                  className="text-2xl font-bold"
-                  style={{ fontFamily: "'Rajdhani', sans-serif" }}>
-                  Catálogo Mayorista
-                </h2>
-                <p className="text-sm text-muted-foreground mt-1">
-                  {PRODUCTS.length} productos · Precios exclusivos
-                </p>
-              </div>
-              <div className="flex items-center gap-3">
-                {loggedIn && tier.discount > 0 && (
-                  <div
-                    className="flex items-center gap-2 px-3 py-1.5 rounded-full text-xs font-semibold"
-                    style={{
-                      background: tier.bg,
-                      color: tier.color,
-                      border: `1px solid ${tier.border}`,
-                    }}>
-                    <TierIcon tier={tier} size={14} />-{tier.discount}% aplicado
-                  </div>
-                )}
-                <div
-                  className="px-3 py-1.5 rounded-full text-xs font-semibold"
-                  style={{
-                    background: "rgba(24,165,84,0.15)",
-                    color: "#18a554",
-                    border: "1px solid rgba(24,165,84,0.3)",
-                  }}>
-                  Stock disponible
-                </div>
-              </div>
-            </div>
-            <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-6 gap-4">
-              {PRODUCTS.map((p) => (
-                <ProductCard
-                  key={p.id}
-                  product={p}
-                  loggedIn={loggedIn}
-                  onLoginRequired={onLoginOpen}
-                  onRequestBuy={handleRequestBuy}
-                  tier={tier}
-                  justConfirmed={lastConfirmedId === p.id}
-                />
-              ))}
-            </div>
-          </div>
+          <>
+            <HeroBannerCarousel
+              onLoginOpen={onLoginOpen}
+              onDistributorNav={onDistributorNav}
+              scrollToBinance={scrollToBinance}
+            />
+            <CatalogSection
+              loggedIn={loggedIn}
+              tier={tier}
+              lastConfirmedId={lastConfirmedId}
+              onLoginRequired={onLoginOpen}
+              onRequestBuy={handleRequestBuy}
+            />
+          </>
         )}
 
         {/* SALDO */}
@@ -639,43 +499,7 @@ export function Dashboard({
 
         {/* HISTORIAL */}
         {!receipt && section === "historial" && (
-          <div>
-            <div className="flex items-center justify-between mb-6 flex-wrap gap-3">
-              <div>
-                <h2
-                  className="text-2xl font-bold"
-                  style={{ fontFamily: "'Rajdhani', sans-serif" }}>
-                  Historial de Transacciones
-                </h2>
-                <p className="text-sm text-muted-foreground mt-1">
-                  {transactions.length} operaciones registradas
-                </p>
-              </div>
-              <div className="flex gap-2">
-                <div
-                  className="flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold"
-                  style={{
-                    background: "rgba(93,217,252,0.08)",
-                    color: "#5DD9FC",
-                    border: "1px solid rgba(93,217,252,0.2)",
-                  }}>
-                  <Wallet className="w-3 h-3" />
-                  Saldo
-                </div>
-                <div
-                  className="flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold"
-                  style={{
-                    background: "rgba(212,168,67,0.08)",
-                    color: "#d4a843",
-                    border: "1px solid rgba(212,168,67,0.2)",
-                  }}>
-                  <ShoppingCart className="w-3 h-3" />
-                  Compra
-                </div>
-              </div>
-            </div>
-            <TransactionsTable transactions={transactions} />
-          </div>
+          <HistorySection transactions={transactions} />
         )}
 
         {/* PERFIL */}
@@ -699,6 +523,8 @@ export function Dashboard({
           </div>
         )}
       </main>
+
+      <SupportChat />
 
       {pendingPurchase && (
         <ConfirmPurchaseModal

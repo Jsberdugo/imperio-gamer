@@ -1,5 +1,5 @@
 import { ShoppingCart, X } from "lucide-react";
-import { AuthPanel } from "./AuthPanel";
+import { AuthPanel, AuthView } from "./AuthPanel";
 /* ──────────────────────────────────────────────────────────────
    LOGIN MODAL
 ────────────────────────────────────────────────────────────── */
@@ -7,10 +7,12 @@ export function LoginModal({
   onClose,
   onLogin,
   pendingProduct,
+  initialView,
 }: {
   onClose: () => void;
   onLogin: () => void;
   pendingProduct: string;
+  initialView?: AuthView;
 }) {
   return (
     <div
@@ -29,6 +31,7 @@ export function LoginModal({
           }}>
           <X className="w-4 h-4 text-muted-foreground" />
         </button>
+        {pendingProduct && (
         <div
           className="mb-3 px-4 py-3 rounded-xl flex items-center gap-3"
           style={{
@@ -48,7 +51,10 @@ export function LoginModal({
             compras y puntos!
           </p>
         </div>
-        <AuthPanel onLogin={onLogin} />
+        )}
+        <div className="max-h-[90vh] overflow-y-auto rounded-2xl">
+          <AuthPanel onLogin={onLogin} initialView={initialView} />
+        </div>
       </div>
     </div>
   );

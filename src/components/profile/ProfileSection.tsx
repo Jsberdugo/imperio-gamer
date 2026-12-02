@@ -2,6 +2,7 @@ import { useState } from "react";
 import { Check, Pencil, X } from "lucide-react";
 import { getTier } from "../../utils/getTier";
 import TierIcon from "./TierIcon";
+import { IdentityVerification } from "./IdentityVerification";
 import { TIERS } from "../../data/tiers";
 
 /* ──────────────────────────────────────────────────────────────
@@ -193,6 +194,7 @@ export function ProfileSection({
           </div>
         )}
       </div>
+      <IdentityVerification totalSpent={totalSpent} />
       <div
         className="rounded-2xl p-6"
         style={{

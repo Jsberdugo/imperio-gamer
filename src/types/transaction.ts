@@ -4,6 +4,7 @@ export interface TxBase {
   id: string;
   date: string;
   status: "Completado" | "Pendiente" | "Cancelado";
+  balanceAfter?: number; // saldo restante tras la operación
 }
 
 export interface PurchaseTx extends TxBase {

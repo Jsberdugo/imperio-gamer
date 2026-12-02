@@ -71,6 +71,9 @@ export function ProductCard({
             style={{ fontFamily: "'Rajdhani', sans-serif", fontSize: "1rem" }}>
             {product.name}
           </h3>
+          <p className="text-[11px] text-muted-foreground font-mono mt-0.5">
+            SKU: {product.sku}
+          </p>
         </div>
         <div>
           {discount > 0 ? (

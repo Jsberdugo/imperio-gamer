@@ -2,6 +2,7 @@ import { useState } from "react";
 import { CoinCanvas } from "./components/ui/CoinCanvas";
 import { Dashboard } from "./pages/Dashboard";
 import { LoginModal } from "./components/auth/LoginModal";
+import { AuthView } from "./components/auth/AuthPanel";
 /* ──────────────────────────────────────────────────────────────
    ROOT
 ────────────────────────────────────────────────────────────── */
@@ -12,6 +13,7 @@ export default function App() {
   const [loginModal, setLoginModal] = useState<{
     open: boolean;
     product: string;
+    view?: AuthView;
   }>({ open: false, product: "" });
   const handleLogin = () => {
     setLoggedIn(true);
@@ -33,11 +35,15 @@ export default function App() {
           onLogout={() => setLoggedIn(false)}
           onLoginOpen={(p) => setLoginModal({ open: true, product: p })}
           onLoginNav={() => setLoginModal({ open: true, product: "" })}
+          onDistributorNav={() =>
+            setLoginModal({ open: true, product: "", view: "distribuidor" })
+          }
         />
       </div>
       {loginModal.open && (
         <LoginModal
           pendingProduct={loginModal.product}
+          initialView={loginModal.view}
           onClose={() => setLoginModal({ open: false, product: "" })}
           onLogin={handleLogin}
         />
