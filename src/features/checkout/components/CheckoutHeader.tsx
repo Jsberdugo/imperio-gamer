@@ -6,45 +6,40 @@ interface CheckoutHeaderProps {
   product: Product;
 }
 
-export const CheckoutHeader: React.FC<CheckoutHeaderProps> = ({
-  product
-}) => {
+export const CheckoutHeader: React.FC<CheckoutHeaderProps> = ({ product }) => {
   const isDirect = product.category === 'direct';
+  const color = isDirect ? '#38bdf8' : '#d4a843';
 
   return (
-    <div className="flex items-center gap-4 pb-4 border-b border-white/10">
-      <div className="relative w-16 h-16 sm:w-20 sm:h-20 rounded-2xl overflow-hidden bg-[#24050A] border border-[#FFD700]/40 shrink-0 shadow-md flex items-center justify-center">
+    <div className="flex items-center gap-4">
+      <div
+        className="relative w-14 h-14 rounded-xl overflow-hidden shrink-0 flex items-center justify-center"
+        style={{ background: `${color}22`, border: `1px solid ${color}55` }}
+      >
         {product.iconUrl ? (
-          <img
-            src={product.iconUrl}
-            alt={product.name}
-            className="w-full h-full object-cover"
-          />
+          <img src={product.iconUrl} alt={product.name} className="w-full h-full object-cover" />
+        ) : isDirect ? (
+          <Zap className="w-7 h-7" style={{ color }} />
         ) : (
-          <Gamepad2 className="w-8 h-8 text-[#FFD700]/40" />
+          <Gamepad2 className="w-7 h-7" style={{ color }} />
         )}
       </div>
 
       <div className="flex-1 min-w-0">
-        <div className="flex items-center gap-2 mb-1">
+        <p className="text-xs text-muted-foreground font-semibold tracking-widest uppercase flex items-center gap-1">
           {isDirect ? (
-            <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-[#1E40AF] text-blue-100 text-[10px] font-bold border border-blue-400/40">
-              <Zap className="w-2.5 h-2.5" /> Recarga Directa por ID
-            </span>
+            <>
+              <Zap className="w-3 h-3" /> Recarga directa por ID
+            </>
           ) : (
-            <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-gradient-to-r from-[#801221] to-[#A3162A] text-[#FFD700] text-[10px] font-bold border border-[#FFD700]/40">
-              <Tag className="w-2.5 h-2.5" /> Pin Digital
-            </span>
+            <>
+              <Tag className="w-3 h-3" /> Pin digital
+            </>
           )}
-        </div>
-
-        <h2 className="text-lg sm:text-xl font-black text-white tracking-tight">
-          {product.name}
-        </h2>
+        </p>
+        <h2 className="font-bold text-base break-words font-display">{product.name}</h2>
         {product.instructions && (
-          <p className="text-xs text-[#E2E8F0]/70 line-clamp-2 mt-0.5">
-            {product.instructions}
-          </p>
+          <p className="text-xs text-muted-foreground line-clamp-2 mt-0.5">{product.instructions}</p>
         )}
       </div>
     </div>

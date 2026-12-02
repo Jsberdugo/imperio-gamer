@@ -19,7 +19,7 @@ const TONE_CLASS: Record<Tone, string> = {
   ok: 'bg-emerald-950/60 text-emerald-300 border-emerald-500/30',
   wait: 'bg-amber-950/60 text-amber-300 border-amber-500/30',
   bad: 'bg-rose-950/60 text-rose-300 border-rose-500/30',
-  neutral: 'bg-white/10 text-[#E2E8F0] border-white/20'
+  neutral: 'bg-white/10 text-[#f0ede6] border-[#d4a843]/25'
 };
 
 interface OrderStatusBadgeProps {

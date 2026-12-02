@@ -1,6 +1,5 @@
 import type { ReactNode } from "react";
 import { Link, useLocation } from "react-router-dom";
-import { ArrowLeft } from "lucide-react";
 
 import { ofertaViva, offerAvisoTope } from "../lib/offers";
 import { OfertaBadge, OfertaDetalles } from "../components/ofertas/OfertaUI";
@@ -11,6 +10,7 @@ import PaymentInfo from "../components/purchase/PaymentInfo";
 import TermsModal from "../components/TermsModal";
 import { CompraDirectaPanel } from "../components/pagos/CompraDirectaPanel";
 import { CheckoutForm } from "../features/checkout/components/CheckoutForm";
+import { CheckoutCard } from "../components/catalogo/CheckoutCard";
 import { useCompraPines } from "../hooks/useCompraPines";
 import { useSesion } from "../hooks/useSesion";
 
@@ -20,7 +20,7 @@ const usd = (v: number | string) => {
 };
 
 function Mensaje({ children }: { children: ReactNode }) {
-  return <div className="p-10 text-center text-[#E2E8F0]/70">{children}</div>;
+  return <div className="p-10 text-center text-[#f0ede6]/70">{children}</div>;
 }
 
 export const ProductDetail = () => {
@@ -51,14 +51,6 @@ export const ProductDetail = () => {
     <div className="mx-auto max-w-3xl px-4 py-8 sm:px-6">
       <TermsModal open={c.termsOpen} onClose={c.closeTerms} />
 
-      <button
-        type="button"
-        onClick={() => navigate(-1)}
-        className="mb-5 flex items-center gap-2 text-sm font-semibold text-[#E2E8F0]/80 hover:text-[#FFD700]">
-        <ArrowLeft className="h-4 w-4" />
-        Volver
-      </button>
-
       {/* El pedido por Binance directo que quedó a medias va primero: es lo que el cliente
           tiene que resolver. El formulario sigue sirviendo para comprar con saldo. */}
       {directa.pedido && (
@@ -75,7 +67,7 @@ export const ProductDetail = () => {
         </div>
       )}
 
-      <div className="overflow-hidden rounded-3xl border border-[#FFD700]/30 bg-gradient-to-b from-[#2B070C] via-[#220409] to-[#1A0407] shadow-xl">
+      <CheckoutCard titulo="Confirmar compra" onCerrar={() => navigate(-1)}>
         <CheckoutForm
           product={{
             id: c.group.id,
@@ -190,13 +182,13 @@ export const ProductDetail = () => {
                   type="checkbox"
                   checked={c.termsAccepted}
                   onChange={(e) => c.setTermsAccepted(e.target.checked)}
-                  className="h-4 w-4 accent-[#FFD700]"
+                  className="h-4 w-4 accent-[#d4a843]"
                 />
                 <label htmlFor="acepto-terminos">Acepto los</label>
                 <button
                   type="button"
                   onClick={c.openTerms}
-                  className="text-[#FFD700] underline">
+                  className="text-[#d4a843] underline">
                   términos y condiciones
                 </button>
               </div>
@@ -204,7 +196,7 @@ export const ProductDetail = () => {
               {!logueado && (
                 <Link
                   to={"/login?returnTo=" + encodeURIComponent(pathname)}
-                  className="block rounded-xl border border-[#FFD700]/50 py-3 text-center text-sm font-bold text-[#FFD700] hover:bg-[#FFD700]/10">
+                  className="block rounded-xl border border-[#d4a843]/50 py-3 text-center text-sm font-bold text-[#d4a843] hover:bg-[#d4a843]/10">
                   Iniciar sesión
                 </Link>
               )}
@@ -222,7 +214,7 @@ export const ProductDetail = () => {
           confirmDisabledReason={motivo}
           confirmLabel="Comprar ahora"
         />
-      </div>
+      </CheckoutCard>
     </div>
   );
 };

@@ -12,6 +12,7 @@ import { HistorialRecargas } from "../components/recargas/HistorialRecargas";
 import { formatAmount, useHistorialCompras } from "../hooks/useHistorialCompras";
 import { useRecargasHabilitadas } from "../hooks/useRecargasHabilitadas";
 import { getRecentUpdateLabel } from "../lib/sales";
+import { useTiendaFeatures } from "../lib/tienda";
 
 /** Mismos valores que el enum `SaleStatus` del backend, para el filtro. */
 const ESTADO_OPTIONS = [
@@ -89,6 +90,7 @@ async function copiar(texto: string): Promise<boolean> {
 export function PurchaseHistory() {
   const h = useHistorialCompras();
   const recargasOn = useRecargasHabilitadas(true);
+  const features = useTiendaFeatures();
 
   const [pestana, setPestana] = useState<PurchasesTab>("pins");
   const [seleccion, setSeleccion] = useState<PurchaseOrder | null>(null);
@@ -141,9 +143,14 @@ export function PurchaseHistory() {
 
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-6">
-      <PurchasesHeader onBackToCatalog={() => h.navigate("/catalog")} />
+      <PurchasesHeader />
 
-      {recargasOn && <PurchasesTabs active={activa} onChange={setPestana} />}
+      <PurchasesTabs
+        active={activa}
+        onChange={setPestana}
+        conRecargas={recargasOn}
+        conSaldo={features.saldoEnabled}
+      />
 
       {activa === "direct" ? (
         <HistorialRecargas />

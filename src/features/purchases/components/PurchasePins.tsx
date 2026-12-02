@@ -29,7 +29,7 @@ export const PurchasePins: React.FC<PurchasePinsProps> = ({
           <button
             type="button"
             onClick={copyAllPins}
-            className="px-2.5 py-1 rounded-lg bg-[#330A10] hover:bg-[#4D0F18] text-[#FFD700] text-xs font-bold border border-[#FFD700]/30 flex items-center gap-1"
+            className="px-2.5 py-1 rounded-lg bg-[#161b26] hover:bg-[#1c2230] text-[#d4a843] text-xs font-bold border border-[#d4a843]/30 flex items-center gap-1"
           >
             {copiedAll ? <Check className="w-3.5 h-3.5" /> : <Copy className="w-3.5 h-3.5" />}
             <span>{copiedAll ? '¡Copiados!' : 'Copiar todos'}</span>
@@ -49,14 +49,14 @@ export const PurchasePins: React.FC<PurchasePinsProps> = ({
         {pins.map((pin, idx) => (
           <div
             key={`${pin.code}-${idx}`}
-            className="p-3 rounded-xl bg-[#1A0407] border border-white/10 flex items-center justify-between gap-3"
+            className="p-3 rounded-xl bg-[#090b0f] border border-[#d4a843]/15 flex items-center justify-between gap-3"
           >
             <div className="min-w-0 space-y-0.5">
-              <p className="text-xs font-bold text-[#FFD700] tracking-wider select-all break-all">
+              <p className="text-xs font-bold text-[#d4a843] tracking-wider select-all break-all">
                 {pin.code}
               </p>
               {(pin.denomination || pin.expires) && (
-                <p className="text-[10px] text-[#E2E8F0]/60 truncate">
+                <p className="text-[10px] text-[#f0ede6]/60 truncate">
                   {pin.denomination}
                   {pin.denomination && pin.expires ? ' • ' : ''}
                   {pin.expires ? `Vence: ${pin.expires}` : ''}
@@ -66,7 +66,7 @@ export const PurchasePins: React.FC<PurchasePinsProps> = ({
             <button
               type="button"
               onClick={() => copyPin(pin.code, idx)}
-              className="px-2.5 py-1 rounded-lg bg-[#330A10] hover:bg-[#FFD700] text-white hover:text-[#1A0407] text-xs font-sans font-bold transition-all shrink-0 flex items-center gap-1"
+              className="px-2.5 py-1 rounded-lg bg-[#161b26] hover:bg-[#d4a843] text-white hover:text-[#090b0f] text-xs font-sans font-bold transition-all shrink-0 flex items-center gap-1"
             >
               {copiedPinIndex === idx ? <Check className="w-3 h-3" /> : <Copy className="w-3 h-3" />}
               <span>{copiedPinIndex === idx ? 'Copiado' : 'Copiar'}</span>

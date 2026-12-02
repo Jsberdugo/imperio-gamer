@@ -25,12 +25,12 @@ export const QuantitySelector: React.FC<QuantitySelectorProps> = ({
   };
 
   return (
-    <div className="flex items-center justify-between gap-3 p-3.5 rounded-2xl bg-[#330A10]/80 border border-white/10">
+    <div className="flex items-center justify-between gap-3 p-3.5 rounded-xl bg-[#161b26]/80 border border-[#d4a843]/15">
       <div>
-        <p className="text-xs font-bold text-white">
+        <p className="text-xs font-semibold uppercase tracking-widest text-muted-foreground">
           {step ? `${step}. ` : ''}Cantidad
         </p>
-        <p className="text-[11px] text-[#E2E8F0]/60">
+        <p className="text-[11px] text-[#f0ede6]/60">
           {max !== undefined ? `Mínimo ${min} · Máximo ${max}` : `Mínimo ${min}`}
         </p>
       </div>
@@ -40,7 +40,7 @@ export const QuantitySelector: React.FC<QuantitySelectorProps> = ({
           type="button"
           onClick={() => onQuantityChange(clamp(quantity - 1))}
           disabled={quantity <= min}
-          className="w-8 h-8 rounded-xl bg-[#220409] text-white border border-white/15 hover:border-white/40 flex items-center justify-center disabled:opacity-40"
+          className="w-8 h-8 rounded-xl bg-[#10141c] text-white border border-[#d4a843]/20 hover:border-white/40 flex items-center justify-center disabled:opacity-40"
           aria-label="Disminuir cantidad"
         >
           <Minus className="w-3.5 h-3.5" />
@@ -55,14 +55,14 @@ export const QuantitySelector: React.FC<QuantitySelectorProps> = ({
             const n = Number.parseInt(e.target.value, 10);
             onQuantityChange(Number.isFinite(n) ? clamp(n) : min);
           }}
-          className="w-14 h-8 text-center text-xs font-mono font-bold rounded-xl bg-[#220409] text-white border border-white/15 focus:border-[#FFD700] outline-none"
+          className="w-14 h-8 text-center text-xs font-mono font-bold rounded-xl bg-[#10141c] text-white border border-[#d4a843]/20 focus:border-[#d4a843] outline-none"
           aria-label="Cantidad"
         />
         <button
           type="button"
           onClick={() => onQuantityChange(clamp(quantity + 1))}
           disabled={max !== undefined && quantity >= max}
-          className="w-8 h-8 rounded-xl bg-[#220409] text-white border border-white/15 hover:border-white/40 flex items-center justify-center disabled:opacity-40"
+          className="w-8 h-8 rounded-xl bg-[#10141c] text-white border border-[#d4a843]/20 hover:border-white/40 flex items-center justify-center disabled:opacity-40"
           aria-label="Aumentar cantidad"
         >
           <Plus className="w-3.5 h-3.5" />

@@ -1,4 +1,4 @@
-import { Wallet, DollarSign, ArrowRight, MessageCircle } from "lucide-react";
+import { DollarSign, ArrowRight, MessageCircle, Zap } from "lucide-react";
 import { FiltroFecha } from "../components/filters/FiltroFecha";
 import { MovimientosSaldo } from "../components/saldo/MovimientosSaldo";
 import { ReportarPagoCard } from "../components/pagos/ReportarPagoCard";
@@ -60,23 +60,48 @@ export const Recharge = () => {
   /* ---------------- UI ---------------- */
 
   return (
-    <div className="min-h-screen py-12">
+    <div className="py-8">
       <div className="max-w-3xl mx-auto px-4">
-        {/* header */}
-        <div className="text-center mb-8">
-          <Wallet className="w-12 h-12 text-[#FFD700] mx-auto" />
-          <h1 className="mt-3 text-3xl font-black text-white">Recargar Saldo</h1>
-          {/* ⚠️ El subtítulo nombra la vía que DE VERDAD está abierta. Decía siempre
-              «vía WhatsApp», y con esa vía apagada mandaba a un camino que no existe. */}
-          <p className="text-muted-foreground">{subtitulo}</p>
+        {/* Mi Saldo: el saldo real y, debajo, las vías que la tienda tiene abiertas. */}
+        <div
+          className="relative rounded-2xl overflow-hidden p-6 sm:p-8 mb-6"
+          style={{
+            background: "rgba(16,20,28,0.88)",
+            backdropFilter: "blur(12px)",
+            border: "1px solid rgba(212,168,67,0.25)",
+          }}>
+          <div
+            className="absolute -top-16 -right-16 w-64 h-64 rounded-full pointer-events-none"
+            style={{ background: "radial-gradient(circle,rgba(212,168,67,0.1) 0%,transparent 70%)" }}
+          />
+          <div className="relative">
+            <p className="text-sm font-semibold tracking-widest uppercase mb-2" style={{ color: "#8a8fa0" }}>
+              Tu Saldo
+            </p>
+            <h1
+              className="text-5xl sm:text-6xl font-bold font-display break-all"
+              style={{ color: "#d4a843", textShadow: "0 0 40px rgba(212,168,67,0.3)" }}>
+              ${formatMoney2(client?.token ?? 0)}
+            </h1>
+            {/* El subtítulo nombra la vía que DE VERDAD está abierta. */}
+            <p className="text-sm text-muted-foreground mt-2">{subtitulo}</p>
+          </div>
         </div>
 
-        {/* balance */}
-        <div className="mb-6 rounded-2xl border border-[#FFD700]/40 bg-[#330A10] p-6 text-white">
-          <p>Saldo actual</p>
-          <h2 className="font-mono text-3xl font-black text-[#FFD700]">
-            ${formatMoney2(client?.token ?? 0)}
-          </h2>
+        <div
+          className="flex items-center gap-3 px-4 py-3 rounded-xl mb-6"
+          style={{ background: "rgba(212,168,67,0.08)", border: "1px solid rgba(212,168,67,0.3)" }}>
+          <Zap className="w-4 h-4 shrink-0" style={{ color: "#d4a843" }} />
+          <p className="text-sm">
+            <span className="font-semibold" style={{ color: "#d4a843" }}>
+              Aviso:
+            </span>{" "}
+            El sistema aplica un{" "}
+            <span className="font-semibold" style={{ color: "#d4a843" }}>
+              1% de fee
+            </span>{" "}
+            adicional sobre el monto recargado con Binance. No se realizan reembolsos bajo ninguna circunstancia.
+          </p>
         </div>
 
         {/* 🔴 El formulario de WhatsApp solo si ESA vía está encendida. Antes no
@@ -84,7 +109,7 @@ export const Recharge = () => {
             `recargaSaldoEnabled` estaba apagado; al contar las 3 vías queda a la
             vista, y ofrecer una vía apagada manda al cliente a un camino muerto. */}
         {vias.whatsapp && whatsapp && (
-        <div className="bg-[#220409] p-6 rounded-xl border border-border/50 mb-6">
+        <div className="bg-[#10141c] p-6 rounded-xl border border-border/50 mb-6">
           {/* presets */}
           <div className="grid grid-cols-3 gap-3 mb-6">
             {presetAmounts.map((p) => (
@@ -93,8 +118,8 @@ export const Recharge = () => {
                 onClick={() => setAmount(p.toString())}
                 className={`p-4 rounded-lg border transition-all ${
                   amount === p.toString()
-                    ? "border-[#FFD700] bg-[#FFD700]/10"
-                    : "border-border/50 bg-[#1A0407] hover:border-[#FFD700]/50"
+                    ? "border-[#d4a843] bg-[#d4a843]/10"
+                    : "border-border/50 bg-[#090b0f] hover:border-[#d4a843]/50"
                 }`}>
                 <span className="text-white font-medium">${p}</span>
               </button>
@@ -111,7 +136,7 @@ export const Recharge = () => {
               step="0.01"
               value={amount}
               onChange={(e) => setAmount(e.target.value)}
-              className="w-full pl-12 pr-4 py-4 bg-[#1A0407] border border-border/50 rounded-lg text-white text-xl"
+              className="w-full pl-12 pr-4 py-4 bg-[#090b0f] border border-border/50 rounded-lg text-white text-xl"
               placeholder="0.00"
             />
           </div>
@@ -134,7 +159,7 @@ export const Recharge = () => {
           <button
             disabled={!canSubmit}
             onClick={handleRecharge}
-            className="w-full mt-4 bg-green-600 text-white p-4 rounded-lg flex items-center justify-center gap-2">
+            className="w-full mt-4 text-white p-4 rounded-xl flex items-center justify-center gap-2 font-display font-bold disabled:opacity-50 disabled:cursor-not-allowed" style={{ background: "linear-gradient(135deg,#18a554,#0f7a3d)" }}>
             <MessageCircle className="w-4 h-4" />
             Solicitar por WhatsApp
             <ArrowRight className="w-4 h-4" />
@@ -167,7 +192,7 @@ export const Recharge = () => {
         <ReportarPagoCard />
 
         {/* HISTORY (WHATSAPP ONLY) */}
-        <div className="bg-[#220409] p-6 rounded-xl border border-border/50">
+        <div className="bg-[#10141c] p-6 rounded-xl border border-border/50">
           {/* Dos vistas del mismo periodo: lo que PEDI y lo que de verdad entro y salio */}
           <div className="mb-4 flex flex-wrap gap-2">
             {VISTAS.map((v) => (
@@ -177,8 +202,8 @@ export const Recharge = () => {
                 onClick={() => setVista(v.id)}
                 className={`rounded-lg border px-3 py-2 text-sm transition-colors ${
                   vista === v.id
-                    ? "border-[#FFD700] bg-[#FFD700]/10 text-white"
-                    : "border-white/10 bg-black/20 text-white/70 hover:bg-black/40"
+                    ? "border-[#d4a843] bg-[#d4a843]/10 text-white"
+                    : "border-[#d4a843]/15 bg-black/20 text-white/70 hover:bg-black/40"
                 }`}>
                 {v.label}
               </button>
@@ -201,7 +226,7 @@ export const Recharge = () => {
               {whatsappHistory.map((r) => (
                 <div
                   key={r.id}
-                  className="p-4 rounded-lg border border-white/10 bg-black/20">
+                  className="p-4 rounded-lg border border-[#d4a843]/15 bg-black/20">
                   <p className="text-white font-semibold">
                     ${formatMoney2(r.amount)}
                   </p>
@@ -217,7 +242,7 @@ export const Recharge = () => {
                   type="button"
                   onClick={cargarMas}
                   disabled={loadingMore}
-                  className="w-full rounded-lg border border-white/10 bg-black/20 px-4 py-2 text-sm
+                  className="w-full rounded-lg border border-[#d4a843]/15 bg-black/20 px-4 py-2 text-sm
                     text-white transition-colors hover:bg-black/40 disabled:opacity-50">
                   {loadingMore ? "Cargando..." : "Cargar mas"}
                 </button>

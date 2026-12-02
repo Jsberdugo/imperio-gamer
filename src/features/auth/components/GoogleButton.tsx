@@ -2,7 +2,7 @@
 export function GoogleButton({ onClick }: { onClick: () => void }) {
   return (
     <div className="mt-5 space-y-4">
-      <div className="flex items-center gap-3 text-xs text-[#E2E8F0]/50">
+      <div className="flex items-center gap-3 text-xs text-[#f0ede6]/50">
         <span className="h-px flex-1 bg-white/10" />o
         <span className="h-px flex-1 bg-white/10" />
       </div>

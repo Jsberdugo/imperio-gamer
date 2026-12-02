@@ -83,7 +83,7 @@ export const CheckoutForm: React.FC<CheckoutFormProps> = ({
   const nextStep = () => ++step;
 
   return (
-    <div className="p-5 sm:p-7 space-y-6">
+    <div className="px-5 sm:px-6 py-5 space-y-5">
       <CheckoutHeader product={product} />
 
       {showPlayer && (

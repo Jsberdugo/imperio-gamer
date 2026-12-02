@@ -13,8 +13,8 @@ function Fila({
 }) {
   return (
     <div className="flex items-center justify-between gap-3 text-sm">
-      <span className="text-[#E2E8F0]/60">{label}</span>
-      <span className={`font-mono ${fuerte ? "font-black text-[#FFD700]" : "text-white"}`}>
+      <span className="text-[#f0ede6]/60">{label}</span>
+      <span className={`font-mono ${fuerte ? "font-black text-[#d4a843]" : "text-white"}`}>
         {value}
       </span>
     </div>
@@ -32,7 +32,7 @@ export default function PaymentInfo({
 }) {
   const base = Number.isFinite(totalUsd) ? totalUsd : 0;
   const saldo = Number.isFinite(currentCxcBalance) ? currentCxcBalance : 0;
-  const caja = "space-y-2 rounded-2xl border border-white/10 bg-[#1A0407]/70 p-4";
+  const caja = "space-y-2 rounded-2xl border border-[#d4a843]/15 bg-[#090b0f]/70 p-4";
 
   if (paymentMethod === "binance") {
     const fee = Math.round((base * 0.01 + Number.EPSILON) * 100) / 100;
@@ -41,7 +41,7 @@ export default function PaymentInfo({
         <Fila label="Monto base" value={`${fmt2(base)} USDT`} />
         <Fila label="Comisión (1%)" value={`+ ${fmt2(fee)} USDT`} />
         <Fila label="Total a pagar" value={`${fmt2(base + fee)} USDT`} fuerte />
-        <p className="text-xs text-[#E2E8F0]/60">
+        <p className="text-xs text-[#f0ede6]/60">
           El monto exacto a pagar te lo muestra el siguiente paso.
         </p>
       </div>

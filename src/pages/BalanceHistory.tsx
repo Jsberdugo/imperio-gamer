@@ -31,11 +31,11 @@ export function BalanceHistory() {
       {/* Solo cuando el saldo real ya llegó: nunca un 0.00 inventado. */}
       {cliente && <BalanceKpiCards currentBalance={`$${saldo.toFixed(2)}`} />}
 
-      <div className="p-4 rounded-2xl bg-[#220409] border border-white/15 shadow-xl">
+      <div className="p-4 rounded-2xl bg-[#10141c] border border-[#d4a843]/20 shadow-xl">
         <FiltroFecha valor={filtro} onChange={setFiltro} />
       </div>
 
-      <div className="p-4 sm:p-5 rounded-2xl bg-[#220409] border border-white/15 shadow-xl">
+      <div className="p-4 sm:p-5 rounded-2xl bg-[#10141c] border border-[#d4a843]/20 shadow-xl">
         <MovimientosSaldo filtro={filtro} />
       </div>
     </div>

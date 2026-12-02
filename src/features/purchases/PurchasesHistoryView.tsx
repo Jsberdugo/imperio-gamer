@@ -122,13 +122,13 @@ export const PurchasesHistoryView: React.FC<PurchasesHistoryViewProps> = ({
           {errorMessage}
         </div>
       ) : isEmpty ? (
-        <div className="py-14 text-center rounded-3xl bg-[#220409] border border-white/15 p-8">
-          <ShoppingBag className="w-12 h-12 text-[#FFD700]/40 mx-auto mb-3" />
+        <div className="py-14 text-center rounded-3xl bg-[#10141c] border border-[#d4a843]/20 p-8">
+          <ShoppingBag className="w-12 h-12 text-[#d4a843]/40 mx-auto mb-3" />
           <h3 className="text-lg font-bold text-white">Aún no tienes compras</h3>
           <button
             type="button"
             onClick={onBrowseCatalog}
-            className="mt-4 px-5 py-2.5 rounded-xl bg-gradient-to-r from-[#F5B041] to-[#FFD700] text-[#1A0407] text-xs font-black"
+            className="mt-4 px-5 py-2.5 rounded-xl bg-gradient-to-r from-[#d4a843] to-[#a07020] text-[#090b0f] text-xs font-black"
           >
             Ver el catálogo
           </button>

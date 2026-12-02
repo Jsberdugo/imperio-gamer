@@ -30,8 +30,8 @@ interface PurchasesFiltersProps {
 }
 
 const control =
-  'w-full h-10 px-3 text-xs rounded-xl bg-[#1A0407] border border-white/15 focus:border-[#FFD700] text-white outline-none';
-const labelClass = 'block text-[11px] font-bold text-[#E2E8F0]/70 mb-1';
+  'w-full h-10 px-3 text-xs rounded-lg bg-[#161b26] border border-[#d4a843]/20 focus:border-[#d4a843] text-foreground outline-none [color-scheme:dark]';
+const labelClass = 'block text-xs text-muted-foreground mb-1.5';
 
 const SelectField: React.FC<{
   label: string;
@@ -43,11 +43,11 @@ const SelectField: React.FC<{
   <label className="block min-w-0">
     <span className={labelClass}>{label}</span>
     <select value={value} onChange={(e) => onChange(e.target.value)} className={control}>
-      <option value="" className="bg-[#1A0407]">
+      <option value="" className="bg-[#090b0f]">
         {allLabel}
       </option>
       {options.map((o) => (
-        <option key={o.value} value={o.value} className="bg-[#1A0407]">
+        <option key={o.value} value={o.value} className="bg-[#090b0f]">
           {o.label}
         </option>
       ))}
@@ -74,12 +74,12 @@ export const PurchasesFilters: React.FC<PurchasesFiltersProps> = ({
   summary
 }) => {
   return (
-    <div className="p-4 rounded-2xl bg-[#220409] border border-white/15 space-y-3 shadow-xl">
+    <div className="p-4 rounded-2xl space-y-3" style={{ background: "rgba(16,20,28,0.88)", border: "1px solid rgba(212,168,67,0.25)" }}>
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
         <label className="block min-w-0">
           <span className={labelClass}>Buscar</span>
           <div className="relative">
-            <Search className="w-3.5 h-3.5 text-[#E2E8F0]/50 absolute left-3 top-1/2 -translate-y-1/2" />
+            <Search className="w-3.5 h-3.5 text-[#f0ede6]/50 absolute left-3 top-1/2 -translate-y-1/2" />
             <input
               type="text"
               value={searchQuery}
@@ -127,14 +127,14 @@ export const PurchasesFilters: React.FC<PurchasesFiltersProps> = ({
             type="button"
             onClick={onClear}
             disabled={!hasFilters}
-            className="h-10 w-full rounded-xl bg-[#330A10] border border-[#FFD700]/30 text-[#FFD700] text-xs font-bold transition-colors hover:bg-[#4D0F18] disabled:cursor-not-allowed disabled:opacity-40"
+            className="h-10 w-full rounded-lg bg-[#161b26] border border-red-400/30 text-red-400 text-xs font-bold transition-colors hover:bg-[#1c2230] disabled:cursor-not-allowed disabled:opacity-40"
           >
             Limpiar filtros
           </button>
         </div>
       </div>
 
-      {summary && <p className="text-[11px] text-[#E2E8F0]/60">{summary}</p>}
+      {summary && <p className="text-[11px] text-[#f0ede6]/60">{summary}</p>}
     </div>
   );
 };

@@ -32,10 +32,10 @@ export const PlayerIdSection: React.FC<PlayerIdSectionProps> = ({
   const visible = fields.filter((f) => !f.hidden);
 
   return (
-    <div className="p-4 rounded-2xl bg-[#330A10]/90 border border-white/10 space-y-3">
+    <div className="p-4 rounded-2xl bg-[#161b26]/90 border border-[#d4a843]/15 space-y-3">
       <div className="flex items-center justify-between gap-2">
-        <span className="text-xs font-bold text-white flex items-center gap-1.5">
-          <UserCheck className="w-4 h-4 text-[#FFD700]" />
+        <span className="text-xs font-semibold uppercase tracking-widest text-muted-foreground flex items-center gap-1.5">
+          <UserCheck className="w-4 h-4 text-[#d4a843]" />
           <span>{step ? `${step}. ` : ''}Datos del jugador</span>
         </span>
         {verification?.verifiedLabel && (
@@ -53,7 +53,7 @@ export const PlayerIdSection: React.FC<PlayerIdSectionProps> = ({
 
           return (
             <div key={field.key}>
-              <label htmlFor={inputId} className="text-[11px] text-[#E2E8F0]/70 block mb-1 font-normal">
+              <label htmlFor={inputId} className="text-[11px] text-[#f0ede6]/70 block mb-1 font-normal">
                 {field.label}
                 {field.required ? ' *' : ''}
               </label>
@@ -63,7 +63,7 @@ export const PlayerIdSection: React.FC<PlayerIdSectionProps> = ({
                   id={inputId}
                   value={value}
                   onChange={(e) => onValueChange(field.key, e.target.value)}
-                  className="w-full px-3 py-2 text-xs rounded-xl bg-[#220409] border border-white/15 focus:border-[#FFD700] text-white outline-none"
+                  className="w-full px-3 py-2 text-xs rounded-xl bg-[#10141c] border border-[#d4a843]/20 focus:border-[#d4a843] text-white outline-none"
                 >
                   <option value="">Selecciona</option>
                   {field.servers.map((s) => (
@@ -84,7 +84,7 @@ export const PlayerIdSection: React.FC<PlayerIdSectionProps> = ({
                       field.numeric ? e.target.value.replace(/\D/g, '') : e.target.value
                     )
                   }
-                  className="w-full px-3 py-2 text-xs rounded-xl bg-[#220409] border border-white/15 focus:border-[#FFD700] text-white outline-none font-mono"
+                  className="w-full px-3 py-2 text-xs rounded-xl bg-[#10141c] border border-[#d4a843]/20 focus:border-[#d4a843] text-white outline-none font-mono"
                 />
               )}
             </div>

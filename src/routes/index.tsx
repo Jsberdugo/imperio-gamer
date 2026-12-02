@@ -12,8 +12,7 @@ import { Recharge } from "../pages/Recharge";
 import { RecargasDirectas } from "../pages/RecargasDirectas";
 import { RecuperarClave } from "../pages/RecuperarClave";
 import { Novedades } from "../pages/Novedades";
-import { Statistics } from "../pages/Statistics";
-import { Wholesale } from "../pages/Wholesale";
+import { Mayorista } from "../pages/Mayorista";
 import { AuthCallback } from "../pages/AuthCallback";
 import { Root } from "./Root";
 import { RutaPrivada } from "./RutaPrivada";
@@ -35,7 +34,8 @@ export const router = createBrowserRouter([
       // La fija el backend: Google vuelve a `<origen>/auth/callback?token=...`.
       { path: "auth/callback", Component: AuthCallback },
       { path: "novedades", Component: Novedades },
-      { path: "mayorista", Component: Wholesale },
+      // 🔌 PENDIENTE DE BACKEND: formulario de distribuidor (abre el WhatsApp del panel).
+      { path: "mayorista", Component: Mayorista },
       // Pantallas de cliente: sin sesión van a /login?returnTo=...
       {
         Component: RutaPrivada,
@@ -43,7 +43,6 @@ export const router = createBrowserRouter([
           { path: "profile", Component: Profile },
           { path: "history", Component: PurchaseHistory },
           { path: "balance", Component: BalanceHistory },
-          { path: "estadisticas", Component: Statistics },
           { path: "recharge", Component: Recharge },
           { path: "recargas", Component: RecargasDirectas },
         ],

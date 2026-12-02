@@ -1,7 +1,7 @@
 import { Link } from "react-router-dom";
 import { Eye, EyeOff, Lock, Mail } from "lucide-react";
 
-import { AuthCard } from "@/features/auth/AuthCard";
+import { AuthPanel } from "@/components/auth/AuthPanel";
 import {
   fieldBox,
   fieldInput,
@@ -12,7 +12,7 @@ import { useRecuperarClave, MIN_PASSWORD } from "../hooks/useRecuperarClave";
 import { conReturnTo, useReturnTo } from "../hooks/useReturnTo";
 
 const secondaryButton =
-  "px-4 py-2 rounded-xl bg-[#330A10] border border-white/15 text-xs font-bold text-[#E2E8F0] hover:bg-[#4D0F18] transition-colors";
+  "px-4 py-2 rounded-xl bg-[#161b26] border border-[#d4a843]/30 text-xs font-bold text-[#f0ede6] hover:bg-[#1c2230] transition-colors";
 
 /** Recuperar contraseña en tres pasos: correo, aviso y contraseña nueva (desde el enlace del correo). */
 export function RecuperarClave() {
@@ -35,9 +35,9 @@ export function RecuperarClave() {
   } = useRecuperarClave();
 
   return (
-    <AuthCard title={paso === "revisa" ? "Solicitud recibida" : titulo}>
+    <AuthPanel view="forgot" titulo={paso === "revisa" ? "Solicitud recibida" : titulo} subtitulo="" loginTo={loginTo}>
       {paso === "correo" && (
-        <p className="mb-4 text-xs text-[#E2E8F0]/70 leading-relaxed">
+        <p className="mb-4 text-xs text-[#f0ede6]/70 leading-relaxed">
           Escribe el correo de tu cuenta. Si corresponde a una cuenta registrada, recibirás un
           enlace para crear una contraseña nueva.
         </p>
@@ -46,11 +46,11 @@ export function RecuperarClave() {
       {paso === "revisa" && (
         <div className="space-y-4">
           {/* Sin afirmar que el correo salió ni que existe: el backend responde igual en los dos casos. */}
-          <p className="text-sm text-[#E2E8F0]/80 leading-relaxed">
+          <p className="text-sm text-[#f0ede6]/80 leading-relaxed">
             Si <span className="text-white font-semibold break-all">{email.trim()}</span>{" "}
             corresponde a una cuenta registrada, recibirás un enlace para cambiar la contraseña.
           </p>
-          <p className="text-xs text-[#E2E8F0]/60">
+          <p className="text-xs text-[#f0ede6]/60">
             Revisa también la carpeta de correo no deseado.
           </p>
           <div className="flex flex-wrap gap-3 pt-2">
@@ -72,7 +72,7 @@ export function RecuperarClave() {
                 Correo electrónico
               </label>
               <div className={fieldBox}>
-                <Mail className="w-4 h-4 text-[#E2E8F0]/70 shrink-0" />
+                <Mail className="w-4 h-4 text-[#f0ede6]/70 shrink-0" />
                 <input
                   id="rc-email"
                   type="email"
@@ -92,7 +92,7 @@ export function RecuperarClave() {
                   Nueva contraseña
                 </label>
                 <div className={fieldBox}>
-                  <Lock className="w-4 h-4 text-[#E2E8F0]/70 shrink-0" />
+                  <Lock className="w-4 h-4 text-[#f0ede6]/70 shrink-0" />
                   <input
                     id="rc-new"
                     type={showPassword ? "text" : "password"}
@@ -106,7 +106,7 @@ export function RecuperarClave() {
                     type="button"
                     onClick={() => setShowPassword((v) => !v)}
                     aria-label={showPassword ? "Ocultar contraseña" : "Mostrar contraseña"}
-                    className="text-[#E2E8F0]/50 hover:text-white transition-colors">
+                    className="text-[#f0ede6]/50 hover:text-white transition-colors">
                     {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
                   </button>
                 </div>
@@ -117,7 +117,7 @@ export function RecuperarClave() {
                   Repetir contraseña
                 </label>
                 <div className={fieldBox}>
-                  <Lock className="w-4 h-4 text-[#E2E8F0]/70 shrink-0" />
+                  <Lock className="w-4 h-4 text-[#f0ede6]/70 shrink-0" />
                   <input
                     id="rc-confirm"
                     type={showPassword ? "text" : "password"}
@@ -139,13 +139,13 @@ export function RecuperarClave() {
                 : "Guardar contraseña"}
           </button>
 
-          <p className="pt-1 text-center text-xs text-[#E2E8F0]/70">
-            <Link to={loginTo} className="text-[#FFD700] hover:underline">
+          <p className="pt-1 text-center text-xs text-[#f0ede6]/70">
+            <Link to={loginTo} className="text-[#d4a843] hover:underline">
               Volver al inicio de sesión
             </Link>
           </p>
         </form>
       )}
-    </AuthCard>
+    </AuthPanel>
   );
 }

@@ -99,7 +99,7 @@ export const RedesSociales = () => {
               rel="noopener noreferrer"
               aria-label={m.label}
               title={m.label}
-              className={`text-[#E2E8F0]/70 transition-colors ${m.color}`}
+              className={`text-[#f0ede6]/70 transition-colors ${m.color}`}
             >
               {m.path ? (
                 <svg

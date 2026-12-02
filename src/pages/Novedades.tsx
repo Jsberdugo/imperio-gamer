@@ -13,7 +13,7 @@ export function Novedades() {
   return (
     <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
       <div className="mb-6 flex items-center gap-2">
-        <Newspaper className="h-6 w-6 text-[#FFD700]" />
+        <Newspaper className="h-6 w-6 text-[#d4a843]" />
         <h1 className="text-xl font-black tracking-tight text-white sm:text-2xl">Novedades</h1>
       </div>
 
@@ -22,7 +22,7 @@ export function Novedades() {
           {Array.from({ length: 3 }).map((_, i) => (
             <div
               key={i}
-              className="overflow-hidden rounded-2xl border border-white/15 bg-[#220409]"
+              className="overflow-hidden rounded-2xl border border-[#d4a843]/20 bg-[#10141c]"
             >
               <div className="aspect-[1080/600] w-full animate-pulse bg-white/5" />
               <div className="space-y-2 p-4">
@@ -34,11 +34,11 @@ export function Novedades() {
           ))}
         </div>
       ) : error ? (
-        <div className="rounded-xl border border-white/15 bg-[#220409] p-6 text-center">
+        <div className="rounded-xl border border-[#d4a843]/20 bg-[#10141c] p-6 text-center">
           <p className="text-white/70">{error}</p>
         </div>
       ) : !hasNews ? (
-        <div className="rounded-xl border border-white/15 bg-[#220409] p-6 text-center">
+        <div className="rounded-xl border border-[#d4a843]/20 bg-[#10141c] p-6 text-center">
           <p className="text-white/70">
             Por ahora no hay novedades publicadas.
           </p>

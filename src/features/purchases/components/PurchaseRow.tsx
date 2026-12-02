@@ -13,21 +13,21 @@ const ProductIcon: React.FC<{ order: PurchaseOrder }> = ({ order }) =>
     <img
       src={order.productIcon}
       alt=""
-      className="w-8 h-8 rounded-lg object-cover shrink-0 border border-white/10"
+      className="w-8 h-8 rounded-lg object-cover shrink-0 border border-[#d4a843]/15"
     />
   ) : (
-    <span className="w-8 h-8 rounded-lg shrink-0 border border-white/10 bg-[#24050A] flex items-center justify-center">
-      <Gamepad2 className="w-4 h-4 text-[#FFD700]/50" />
+    <span className="w-8 h-8 rounded-lg shrink-0 border border-[#d4a843]/15 bg-[#10141c] flex items-center justify-center">
+      <Gamepad2 className="w-4 h-4 text-[#d4a843]/50" />
     </span>
   );
 
 const MethodLabel: React.FC<{ order: PurchaseOrder }> = ({ order }) =>
   order.paymentMethod === 'balance' ? (
-    <span className="inline-flex items-center gap-1 text-[11px] text-[#E2E8F0]">
-      <Wallet className="w-3.5 h-3.5 text-[#FFD700]" /> Saldo
+    <span className="inline-flex items-center gap-1 text-[11px] text-[#f0ede6]">
+      <Wallet className="w-3.5 h-3.5 text-[#d4a843]" /> Saldo
     </span>
   ) : (
-    <span className="inline-flex items-center gap-1 text-[11px] text-[#F5B041]">
+    <span className="inline-flex items-center gap-1 text-[11px] text-[#d4a843]">
       <QrCode className="w-3.5 h-3.5" /> Binance
     </span>
   );
@@ -44,27 +44,27 @@ const UpdateChip: React.FC<{ label?: string | null }> = ({ label }) =>
 export const PurchaseRow: React.FC<PurchaseRowProps> = ({ order, onSelectOrder }) => {
   return (
     <tr
-      className="hover:bg-[#330A10]/70 transition-colors cursor-pointer"
+      className="bg-[#d4a843]/[0.06] hover:bg-[#d4a843]/[0.12] transition-colors cursor-pointer"
       onClick={() => onSelectOrder(order)}
     >
-      <td className="py-3 px-4 font-bold text-[#FFD700]">{order.id}</td>
-      <td className="py-3 px-4 text-[#E2E8F0]/70 whitespace-nowrap">{order.date}</td>
+      <td className="py-3 px-4 font-bold text-[#d4a843]">{order.id}</td>
+      <td className="py-3 px-4 text-[#f0ede6]/70 whitespace-nowrap">{order.date}</td>
       <td className="py-3 px-4 font-sans">
         <div className="flex items-center gap-2">
           <ProductIcon order={order} />
           <div className="min-w-0">
             <p className="font-bold text-white truncate max-w-[200px]">{order.productName}</p>
             {order.groupName && (
-              <p className="text-[10px] text-[#E2E8F0]/60 truncate max-w-[200px]">{order.groupName}</p>
+              <p className="text-[10px] text-[#f0ede6]/60 truncate max-w-[200px]">{order.groupName}</p>
             )}
           </div>
         </div>
       </td>
-      <td className="py-3 px-4 text-[#E2E8F0]/80">{order.quantity ?? '—'}</td>
+      <td className="py-3 px-4 text-[#f0ede6]/80">{order.quantity ?? '—'}</td>
       <td className="py-3 px-4 font-sans">
         <MethodLabel order={order} />
       </td>
-      <td className="py-3 px-4 text-right font-bold text-[#FFD700] whitespace-nowrap">{order.amountPaid}</td>
+      <td className="py-3 px-4 text-right font-bold text-[#d4a843] whitespace-nowrap">{order.amountPaid}</td>
       <td className="py-3 px-4 font-sans">
         <div className="flex flex-col items-start gap-1">
           <OrderStatusBadge status={order.status} />
@@ -78,7 +78,7 @@ export const PurchaseRow: React.FC<PurchaseRowProps> = ({ order, onSelectOrder }
             e.stopPropagation();
             onSelectOrder(order);
           }}
-          className="px-2.5 py-1 rounded-lg bg-[#330A10] hover:bg-[#4D0F18] text-[#FFD700] border border-[#FFD700]/30 text-[11px] font-sans font-bold inline-flex items-center gap-1 transition-colors"
+          className="px-2.5 py-1 rounded-lg bg-[#161b26] hover:bg-[#1c2230] text-[#d4a843] border border-[#d4a843]/30 text-[11px] font-sans font-bold inline-flex items-center gap-1 transition-colors"
         >
           <span>Ver pines</span>
           <ChevronRight className="w-3 h-3" />
@@ -94,19 +94,19 @@ export const PurchaseCard: React.FC<PurchaseRowProps> = ({ order, onSelectOrder 
     <button
       type="button"
       onClick={() => onSelectOrder(order)}
-      className="w-full text-left p-4 rounded-2xl bg-[#220409] border border-white/15 hover:border-[#FFD700]/40 transition-colors space-y-3"
+      className="w-full text-left p-4 rounded-2xl bg-[#10141c] border border-[#d4a843]/20 hover:border-[#d4a843]/40 transition-colors space-y-3"
     >
       <div className="flex items-start justify-between gap-3">
         <div className="flex items-center gap-2.5 min-w-0">
           <ProductIcon order={order} />
           <div className="min-w-0">
             <p className="text-sm font-bold text-white truncate">{order.productName}</p>
-            <p className="text-[11px] text-[#E2E8F0]/60 truncate">
+            <p className="text-[11px] text-[#f0ede6]/60 truncate">
               {order.groupName ? `${order.groupName} · ` : ''}#{order.id}
             </p>
           </div>
         </div>
-        <span className="text-sm font-black font-mono text-[#FFD700] whitespace-nowrap">{order.amountPaid}</span>
+        <span className="text-sm font-black font-mono text-[#d4a843] whitespace-nowrap">{order.amountPaid}</span>
       </div>
 
       <div className="flex items-center justify-between gap-2 flex-wrap">
@@ -117,7 +117,7 @@ export const PurchaseCard: React.FC<PurchaseRowProps> = ({ order, onSelectOrder 
         <MethodLabel order={order} />
       </div>
 
-      <p className="text-[11px] text-[#E2E8F0]/60 font-mono">
+      <p className="text-[11px] text-[#f0ede6]/60 font-mono">
         {order.date}
         {order.quantity !== undefined ? ` · ${order.quantity} ud.` : ''}
       </p>

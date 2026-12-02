@@ -42,13 +42,13 @@ export const PurchaseDetailModal: React.FC<PurchaseDetailModalProps> = ({
       onClick={onClose}
     >
       <div
-        className="relative w-full max-w-xl max-h-[90vh] overflow-y-auto rounded-3xl bg-gradient-to-b from-[#2B070C] via-[#220409] to-[#1A0407] border border-[#FFD700]/40 shadow-2xl p-5 sm:p-6 space-y-5 animate-in zoom-in-95 duration-150"
+        className="relative w-full max-w-xl max-h-[90vh] overflow-y-auto rounded-3xl bg-gradient-to-b from-[#10141c] via-[#10141c] to-[#090b0f] border border-[#d4a843]/40 shadow-2xl p-5 sm:p-6 space-y-5 animate-in zoom-in-95 duration-150"
         onClick={(e) => e.stopPropagation()}
       >
         <button
           type="button"
           onClick={onClose}
-          className="absolute top-4 right-4 z-20 w-8 h-8 rounded-full bg-black/50 border border-white/20 text-white/80 hover:text-white flex items-center justify-center"
+          className="absolute top-4 right-4 z-20 w-8 h-8 rounded-full bg-black/50 border border-[#d4a843]/25 text-white/80 hover:text-white flex items-center justify-center"
           aria-label="Cerrar"
         >
           <X className="w-4 h-4" />
@@ -70,28 +70,28 @@ export const PurchaseDetailModal: React.FC<PurchaseDetailModalProps> = ({
             copiedPinIndex={copiedPinIndex}
           />
         ) : (
-          <div className="p-4 rounded-2xl bg-[#1A0407] border border-white/10 space-y-2 text-xs">
+          <div className="p-4 rounded-2xl bg-[#090b0f] border border-[#d4a843]/15 space-y-2 text-xs">
             <div className="flex items-center justify-between gap-3">
-              <span className="text-[#E2E8F0]/60">Estado:</span>
+              <span className="text-[#f0ede6]/60">Estado:</span>
               <OrderStatusBadge status={order.status} />
             </div>
-            <p className="text-[#E2E8F0]/70">Esta compra todavía no tiene pines asignados.</p>
+            <p className="text-[#f0ede6]/70">Esta compra todavía no tiene pines asignados.</p>
             {order.statusMessage && (
-              <p className="text-[11px] text-[#E2E8F0]/70">{order.statusMessage}</p>
+              <p className="text-[11px] text-[#f0ede6]/70">{order.statusMessage}</p>
             )}
           </div>
         )}
 
         <div className="flex items-center justify-between pt-2 text-xs font-mono">
-          <span className="text-[#E2E8F0]/60">Monto pagado</span>
-          <span className="font-bold text-[#FFD700]">{order.amountPaid}</span>
+          <span className="text-[#f0ede6]/60">Monto pagado</span>
+          <span className="font-bold text-[#d4a843]">{order.amountPaid}</span>
         </div>
 
         <div className="text-right pt-2">
           <button
             type="button"
             onClick={onClose}
-            className="px-5 py-2 rounded-xl bg-[#FFD700] text-[#1A0407] font-black text-xs hover:bg-[#FFF066] transition-all"
+            className="px-5 py-2 rounded-xl bg-[#d4a843] text-[#090b0f] font-black text-xs hover:bg-[#f0d58a] transition-all"
           >
             Cerrar
           </button>

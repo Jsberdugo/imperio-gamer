@@ -45,7 +45,7 @@ export function RecargaBinanceCard({ config, onSaldoCambio }: Props) {
   // ------------------------------------------------------------------ esqueleto
   if (pendiente === undefined) {
     return (
-      <div className="bg-[#220409] p-6 rounded-xl border border-border/50">
+      <div className="bg-[#10141c] p-6 rounded-xl border border-border/50">
         <div className="flex items-center gap-2 text-white/60">
           <Loader2 className="w-4 h-4 animate-spin" />
           <span className="text-sm">Cargando el pago por Binance…</span>
@@ -66,9 +66,9 @@ export function RecargaBinanceCard({ config, onSaldoCambio }: Props) {
           : "border-yellow-500/40 bg-yellow-500/10 text-yellow-200";
 
     return (
-      <div className="bg-[#220409] p-6 rounded-xl border border-border/50 space-y-4">
+      <div className="bg-[#10141c] p-6 rounded-xl border border-border/50 space-y-4">
         <div className="flex items-center gap-2">
-          <Wallet className="w-5 h-5 text-[#FFD700]" />
+          <Wallet className="w-5 h-5 text-[#d4a843]" />
           <h3 className="text-white font-semibold">Pago por Binance en curso</h3>
         </div>
 
@@ -79,7 +79,7 @@ export function RecargaBinanceCard({ config, onSaldoCambio }: Props) {
               ID de la orden.
             </p>
 
-            <div className="rounded-lg border border-white/10 bg-black/30 p-4 space-y-3">
+            <div className="rounded-lg border border-[#d4a843]/15 bg-black/30 p-4 space-y-3">
               <div>
                 <p className="text-xs text-white/50">Pay ID</p>
                 <div className="flex items-center gap-2">
@@ -145,13 +145,13 @@ export function RecargaBinanceCard({ config, onSaldoCambio }: Props) {
             value={idPago}
             onChange={(e) => setIdPago(e.target.value)}
             placeholder="Pegá acá el ID del pago"
-            className="w-full px-4 py-3 bg-[#1A0407] border border-border/50 rounded-lg text-white font-mono"
+            className="w-full px-4 py-3 bg-[#090b0f] border border-border/50 rounded-lg text-white font-mono"
           />
           <button
             type="button"
             onClick={() => void confirmar()}
             disabled={idPago.trim().length < MIN_ID_PAGO || confirmando}
-            className="w-full bg-[#FFD700] font-bold text-[#1A0407] p-3 rounded-lg flex items-center justify-center gap-2 disabled:opacity-50">
+            className="w-full bg-[#d4a843] font-bold text-[#090b0f] p-3 rounded-lg flex items-center justify-center gap-2 disabled:opacity-50">
             {confirmando ? (
               <Loader2 className="w-4 h-4 animate-spin" />
             ) : (
@@ -192,9 +192,9 @@ export function RecargaBinanceCard({ config, onSaldoCambio }: Props) {
 
   // ------------------------------------------------------------ formulario nuevo
   return (
-    <div className="bg-[#220409] p-6 rounded-xl border border-border/50 space-y-4">
+    <div className="bg-[#10141c] p-6 rounded-xl border border-border/50 space-y-4">
       <div className="flex items-center gap-2">
-        <Wallet className="w-5 h-5 text-[#FFD700]" />
+        <Wallet className="w-5 h-5 text-[#d4a843]" />
         <h3 className="text-white font-semibold">Recargar con Binance</h3>
       </div>
       <p className="text-sm text-white/60">
@@ -207,7 +207,7 @@ export function RecargaBinanceCard({ config, onSaldoCambio }: Props) {
         value={monto}
         onChange={(e) => setMonto(e.target.value)}
         placeholder="Monto a recargar"
-        className="w-full px-4 py-3 bg-[#1A0407] border border-border/50 rounded-lg text-white text-lg"
+        className="w-full px-4 py-3 bg-[#090b0f] border border-border/50 rounded-lg text-white text-lg"
       />
       {monto.trim() !== "" && !montoValido && (
         <p className="text-sm text-red-400">
@@ -256,7 +256,7 @@ export function RecargaBinanceCard({ config, onSaldoCambio }: Props) {
         type="button"
         onClick={() => void crear()}
         disabled={!montoValido || creando || faltaElegirCuenta}
-        className="w-full bg-[#FFD700] font-bold text-[#1A0407] p-4 rounded-lg flex items-center justify-center gap-2 disabled:opacity-50">
+        className="w-full bg-[#d4a843] font-bold text-[#090b0f] p-4 rounded-lg flex items-center justify-center gap-2 disabled:opacity-50">
         {creando ? <Loader2 className="w-4 h-4 animate-spin" /> : null}
         Pagar con Binance
         <ArrowRight className="w-4 h-4" />

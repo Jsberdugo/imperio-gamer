@@ -18,7 +18,7 @@ export const PurchasesTable: React.FC<PurchasesTableProps> = ({
 }) => {
   if (orders.length === 0) {
     return (
-      <div className="rounded-2xl bg-[#220409] border border-white/15 py-12 px-4 text-center text-xs text-[#E2E8F0]/60">
+      <div className="rounded-2xl bg-[#10141c] border border-[#d4a843]/20 py-12 px-4 text-center text-xs text-[#f0ede6]/60">
         {isLoading ? 'Cargando...' : emptyMessage}
       </div>
     );
@@ -32,9 +32,9 @@ export const PurchasesTable: React.FC<PurchasesTableProps> = ({
         ))}
       </div>
 
-      <div className="hidden md:block rounded-2xl bg-[#220409] border border-white/15 overflow-hidden shadow-2xl">
+      <div className="hidden md:block rounded-2xl overflow-hidden shadow-2xl bg-[#10141c]/90 border border-[#d4a843]/25">
         <table className="w-full text-left text-xs font-mono">
-          <thead className="bg-[#1A0407] text-[#E2E8F0]/70 uppercase tracking-wider text-[10px] border-b border-white/10 font-sans">
+          <thead className="text-[#8a8fa0] uppercase tracking-widest text-[10px] border-b border-[#d4a843]/15 font-sans" style={{ background: "rgba(16,20,28,0.9)" }}>
             <tr>
               <th className="py-3 px-4">Orden</th>
               <th className="py-3 px-4">Fecha</th>
@@ -46,7 +46,7 @@ export const PurchasesTable: React.FC<PurchasesTableProps> = ({
               <th className="py-3 px-4 text-center">Acciones</th>
             </tr>
           </thead>
-          <tbody className="divide-y divide-white/5 text-[#E2E8F0]">
+          <tbody className="divide-y divide-white/5 text-[#f0ede6]">
             {orders.map((order) => (
               <PurchaseRow key={order.id} order={order} onSelectOrder={onSelectOrder} />
             ))}

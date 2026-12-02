@@ -38,16 +38,16 @@ export const BinancePaymentOption: React.FC<BinancePaymentOptionProps> = ({
         disabled ? 'opacity-50 cursor-not-allowed' : 'cursor-pointer'
       } ${
         isSelected && !disabled
-          ? 'bg-[#400D15] border-[#FFD700] shadow-[0_0_15px_rgba(255,215,0,0.25)]'
-          : 'bg-[#2B070C] border-white/15 hover:border-white/30'
+          ? 'bg-[#1c2230] border-[#d4a843] shadow-[0_0_15px_rgba(212,168,67,0.25)]'
+          : 'bg-[#10141c] border-[#d4a843]/20 hover:border-white/30'
       }`}
     >
-      <div className="w-8 h-8 rounded-xl bg-[#F5B041]/20 flex items-center justify-center shrink-0 mt-0.5">
-        <QrCode className="w-4 h-4 text-[#F5B041]" />
+      <div className="w-8 h-8 rounded-xl bg-[#d4a843]/20 flex items-center justify-center shrink-0 mt-0.5">
+        <QrCode className="w-4 h-4 text-[#d4a843]" />
       </div>
       <div className="flex-1">
         <p className="text-xs font-bold text-white">Binance Pay</p>
-        <p className="text-[11px] text-[#E2E8F0]/70 mt-0.5">
+        <p className="text-[11px] text-[#f0ede6]/70 mt-0.5">
           {disabled && disabledReason ? disabledReason : 'Paga con Binance Pay'}
         </p>
       </div>

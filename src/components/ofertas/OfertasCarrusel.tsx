@@ -98,7 +98,7 @@ export function OfertasCarrusel() {
     <section className="py-6">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="mb-4 flex items-center gap-2">
-          <Tag className="h-5 w-5 text-[#FFD700]" />
+          <Tag className="h-5 w-5 text-[#d4a843]" />
           <h2 className="text-xl font-black tracking-tight text-white">Ofertas del momento</h2>
         </div>
 
@@ -111,7 +111,7 @@ export function OfertasCarrusel() {
               aria-label="Ver ofertas anteriores"
               onClick={() => mover(-1)}
               className="absolute left-0 top-1/2 z-10 hidden -translate-y-1/2 rounded-full
-                border border-white/20 bg-[#220409] p-1.5 text-[#FFD700] md:block">
+                border border-[#d4a843]/25 bg-[#10141c] p-1.5 text-[#d4a843] md:block">
               <ChevronLeft className="h-5 w-5" />
             </button>
           )}
@@ -121,7 +121,7 @@ export function OfertasCarrusel() {
               aria-label="Ver más ofertas"
               onClick={() => mover(1)}
               className="absolute right-0 top-1/2 z-10 hidden -translate-y-1/2 rounded-full
-                border border-white/20 bg-[#220409] p-1.5 text-[#FFD700] md:block">
+                border border-[#d4a843]/25 bg-[#10141c] p-1.5 text-[#d4a843] md:block">
               <ChevronRight className="h-5 w-5" />
             </button>
           )}
@@ -146,8 +146,8 @@ export function OfertasCarrusel() {
                   type="button"
                   onClick={() => irA(o)}
                   className="min-w-[240px] max-w-[280px] shrink-0 rounded-2xl border
-                    border-white/15 bg-[#330A10]/90 p-4 text-left transition-colors
-                    hover:border-[#FFD700]/50">
+                    border-[#d4a843]/20 bg-[#161b26]/90 p-4 text-left transition-colors
+                    hover:border-[#d4a843]/50">
                   <div className="mb-2 flex items-center justify-between gap-2">
                     <span className="inline-flex items-center rounded-md bg-emerald-500/15
                       px-2 py-0.5 text-xs font-semibold text-emerald-300

@@ -47,14 +47,14 @@ export function NewsCard({ news }: { news: NewsPublic }) {
             }
           : undefined
       }
-      className={`group overflow-hidden rounded-2xl border border-white/15 bg-[#330A10]/90
+      className={`group overflow-hidden rounded-2xl border border-[#d4a843]/20 bg-[#161b26]/90
         transition-colors ${
           enlace
-            ? "cursor-pointer hover:border-[#FFD700]/50 focus:outline-none focus:ring-2 focus:ring-[#FFD700]/60"
+            ? "cursor-pointer hover:border-[#d4a843]/50 focus:outline-none focus:ring-2 focus:ring-[#d4a843]/60"
             : ""
         }`}
     >
-      <div className="relative aspect-[1080/600] w-full overflow-hidden bg-[#1A0407]">
+      <div className="relative aspect-[1080/600] w-full overflow-hidden bg-[#090b0f]">
         {/* Fondo decorativo: la misma imagen ampliada y desenfocada, para que una
             imagen vertical no deje dos franjas negras. */}
         <img
@@ -84,7 +84,7 @@ export function NewsCard({ news }: { news: NewsPublic }) {
             {time ? ` · ${time}` : ""}
           </span>
           {enlace && (
-            <span className="inline-flex items-center gap-1 text-xs font-semibold text-[#FFD700]">
+            <span className="inline-flex items-center gap-1 text-xs font-semibold text-[#d4a843]">
               Ver más
               <ExternalLink className="h-3.5 w-3.5" />
             </span>
@@ -116,15 +116,15 @@ export function NovedadesSection({ limite = 3 }: { limite?: number }) {
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="mb-4 flex items-center justify-between gap-2">
           <div className="flex items-center gap-2">
-            <Newspaper className="h-5 w-5 text-[#FFD700]" />
+            <Newspaper className="h-5 w-5 text-[#d4a843]" />
             <h2 className="text-xl font-black tracking-tight text-white">Últimas novedades</h2>
           </div>
 
           {hayMas && (
             <Link
               to="/novedades"
-              className="text-sm font-semibold text-[#FFD700] transition-colors
-                hover:text-[#FFF066]"
+              className="text-sm font-semibold text-[#d4a843] transition-colors
+                hover:text-[#f0d58a]"
             >
               Ver todas
             </Link>

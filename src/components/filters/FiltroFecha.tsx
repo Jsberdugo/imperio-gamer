@@ -21,7 +21,7 @@ interface FiltroFechaProps {
 }
 
 const campoClass =
-  "rounded-xl border border-white/15 bg-[#1A0407] px-3 py-2 text-sm text-white";
+  "rounded-xl border border-[#d4a843]/20 bg-[#090b0f] px-3 py-2 text-sm text-white";
 
 const labelClass = "flex flex-col gap-1 text-xs text-white/60";
 
@@ -41,7 +41,7 @@ export function FiltroFecha({
           }
           className={campoClass}>
           {DATE_PRESET_OPTIONS.map((o) => (
-            <option key={o.value} value={o.value} className="bg-[#220409]">
+            <option key={o.value} value={o.value} className="bg-[#10141c]">
               {o.label}
             </option>
           ))}
@@ -81,11 +81,11 @@ export function FiltroFecha({
             value={valor.anio ?? ""}
             onChange={(e) => onChange({ preset: "anio", anio: e.target.value })}
             className={campoClass}>
-            <option value="" className="bg-[#220409]">
+            <option value="" className="bg-[#10141c]">
               Elegir...
             </option>
             {yearOptions().map((y) => (
-              <option key={y} value={y} className="bg-[#220409]">
+              <option key={y} value={y} className="bg-[#10141c]">
                 {y}
               </option>
             ))}

@@ -93,14 +93,14 @@ export function CompraDirectaPanel({ estado, onCerrado }: Props) {
     (pedido.tipo === "venta" && pedido.cantidad > 1 ? " x" + pedido.cantidad : "");
 
   return (
-    <div className="bg-[#220409] p-6 rounded-xl border border-border/50 space-y-4">
+    <div className="bg-[#10141c] p-6 rounded-xl border border-border/50 space-y-4">
       <div className="flex items-center gap-2">
         {cancelado ? (
           <XCircle className="w-5 h-5 text-red-400" />
         ) : cerrado ? (
           <CheckCircle2 className="w-5 h-5 text-green-400" />
         ) : (
-          <Wallet className="w-5 h-5 text-[#FFD700]" />
+          <Wallet className="w-5 h-5 text-[#d4a843]" />
         )}
         <h3 className="text-white font-semibold">
           {cancelado
@@ -113,7 +113,7 @@ export function CompraDirectaPanel({ estado, onCerrado }: Props) {
 
       {/* Qué se está pagando. Sin esto, un cliente con un pedido del OTRO tipo no entiende
           por qué esta pantalla le muestra un pago que no reconoce. */}
-      <div className="rounded-lg border border-white/10 bg-black/20 p-3 space-y-1">
+      <div className="rounded-lg border border-[#d4a843]/15 bg-black/20 p-3 space-y-1">
         <p className="text-sm text-white">
           {pedido.tipo === "venta" ? "Pedido" : "Recarga"} #{pedido.numero} · {queCompra}
         </p>
@@ -134,7 +134,7 @@ export function CompraDirectaPanel({ estado, onCerrado }: Props) {
               el ID del pago.
             </p>
 
-            <div className="rounded-lg border border-white/10 bg-black/30 p-4 space-y-3">
+            <div className="rounded-lg border border-[#d4a843]/15 bg-black/30 p-4 space-y-3">
               <div>
                 <p className="text-xs text-white/50">Pay ID</p>
                 <div className="flex items-center gap-2">
@@ -214,13 +214,13 @@ export function CompraDirectaPanel({ estado, onCerrado }: Props) {
             value={idPago}
             onChange={(e) => setIdPago(e.target.value)}
             placeholder="Pegá acá el ID del pago"
-            className="w-full px-4 py-3 bg-[#1A0407] border border-border/50 rounded-lg text-white font-mono"
+            className="w-full px-4 py-3 bg-[#090b0f] border border-border/50 rounded-lg text-white font-mono"
           />
           <button
             type="button"
             onClick={() => void estado.confirmar()}
             disabled={idPago.trim().length < MIN_ID_PAGO || confirmando}
-            className="w-full bg-[#FFD700] font-bold text-[#1A0407] p-3 rounded-lg flex items-center justify-center gap-2 disabled:opacity-50">
+            className="w-full bg-[#d4a843] font-bold text-[#090b0f] p-3 rounded-lg flex items-center justify-center gap-2 disabled:opacity-50">
             {confirmando ? (
               <Loader2 className="w-4 h-4 animate-spin" />
             ) : (
@@ -246,7 +246,7 @@ export function CompraDirectaPanel({ estado, onCerrado }: Props) {
         <button
           type="button"
           onClick={() => onCerrado?.(pedido)}
-          className="w-full bg-[#FFD700] font-bold text-[#1A0407] p-3 rounded-lg">
+          className="w-full bg-[#d4a843] font-bold text-[#090b0f] p-3 rounded-lg">
           {textoCerrado}
         </button>
       ) : cancelable ? (

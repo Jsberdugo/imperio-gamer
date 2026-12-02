@@ -26,9 +26,9 @@ export function ScrollToTopButton() {
       aria-label="Volver al inicio"
       onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
       className="fixed bottom-6 left-5 z-[100] flex h-11 w-11 items-center justify-center
-        rounded-full bg-[#FFD700] text-[#1A0407] shadow-lg transition-colors
-        hover:bg-[#FFF066] focus-visible:outline focus-visible:outline-2
-        focus-visible:outline-offset-2 focus-visible:outline-[#FFD700]">
+        rounded-full bg-[#d4a843] text-[#090b0f] shadow-lg transition-colors
+        hover:bg-[#f0d58a] focus-visible:outline focus-visible:outline-2
+        focus-visible:outline-offset-2 focus-visible:outline-[#d4a843]">
       <ArrowUp className="h-5 w-5" />
     </button>
   );

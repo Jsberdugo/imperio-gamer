@@ -92,7 +92,7 @@ export function HistorialRecargas({ version = 0 }: HistorialRecargasProps) {
   }, [version, refrescar]);
 
   const campoClass =
-    "rounded-xl border border-white/15 bg-[#1A0407] px-3 py-2 text-sm text-white";
+    "rounded-xl border border-[#d4a843]/20 bg-[#090b0f] px-3 py-2 text-sm text-white";
 
   const hayFiltros =
     !!filtros.estado ||
@@ -101,15 +101,15 @@ export function HistorialRecargas({ version = 0 }: HistorialRecargasProps) {
     filtros.fecha.preset !== "todas";
 
   return (
-    <div className="rounded-3xl border border-white/15 bg-[#220409] p-4 sm:p-6">
+    <div className="rounded-3xl border border-[#d4a843]/20 bg-[#10141c] p-4 sm:p-6">
       <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
         <h3 className="text-lg font-bold text-white">Mis recargas</h3>
 
         <button
           type="button"
           onClick={() => setAbierto((v) => !v)}
-          className="rounded-xl border border-white/15 bg-[#330A10]/60 px-3 py-2 text-sm
-            text-white transition-colors hover:bg-[#4D0F18]">
+          className="rounded-xl border border-[#d4a843]/20 bg-[#161b26]/60 px-3 py-2 text-sm
+            text-white transition-colors hover:bg-[#1c2230]">
           {abierto ? "Ocultar filtros" : "Filtros"}
         </button>
       </div>
@@ -125,11 +125,11 @@ export function HistorialRecargas({ version = 0 }: HistorialRecargasProps) {
                   setFiltros({ ...filtros, estado: e.target.value })
                 }
                 className={campoClass}>
-                <option value="" className="bg-[#220409]">
+                <option value="" className="bg-[#10141c]">
                   Todos
                 </option>
                 {ESTADOS.map((e) => (
-                  <option key={e.value} value={e.value} className="bg-[#220409]">
+                  <option key={e.value} value={e.value} className="bg-[#10141c]">
                     {e.label}
                   </option>
                 ))}
@@ -144,11 +144,11 @@ export function HistorialRecargas({ version = 0 }: HistorialRecargasProps) {
                   setFiltros({ ...filtros, productoId: e.target.value })
                 }
                 className={campoClass}>
-                <option value="" className="bg-[#220409]">
+                <option value="" className="bg-[#10141c]">
                   Todos
                 </option>
                 {productos.map((p) => (
-                  <option key={p.id} value={p.id} className="bg-[#220409]">
+                  <option key={p.id} value={p.id} className="bg-[#10141c]">
                     {p.nombre}
                   </option>
                 ))}
@@ -177,8 +177,8 @@ export function HistorialRecargas({ version = 0 }: HistorialRecargasProps) {
             <button
               type="button"
               onClick={() => setFiltros(SIN_FILTROS_RECARGAS)}
-              className="rounded-xl border border-white/15 bg-[#330A10]/60 px-3 py-2 text-sm
-                text-white transition-colors hover:bg-[#4D0F18]">
+              className="rounded-xl border border-[#d4a843]/20 bg-[#161b26]/60 px-3 py-2 text-sm
+                text-white transition-colors hover:bg-[#1c2230]">
               Limpiar filtros
             </button>
           )}
@@ -210,7 +210,7 @@ export function HistorialRecargas({ version = 0 }: HistorialRecargasProps) {
             return (
               <div
                 key={r.id}
-                className="rounded-xl border border-white/15 bg-[#330A10]/60 p-4">
+                className="rounded-xl border border-[#d4a843]/20 bg-[#161b26]/60 p-4">
                 <div className="flex flex-wrap items-start justify-between gap-3">
                   <div className="min-w-0">
                     <p className="truncate text-white">
@@ -239,8 +239,8 @@ export function HistorialRecargas({ version = 0 }: HistorialRecargasProps) {
                 {r.estado === "PENDIENTE_PAGO" && r.binanceCheckoutUrl && (
                   <a
                     href={r.binanceCheckoutUrl}
-                    className="mt-3 inline-block rounded-xl bg-[#FFD700] px-3 py-2 text-xs font-black text-[#1A0407]
-                      transition-colors hover:bg-[#FFF066]">
+                    className="mt-3 inline-block rounded-xl bg-[#d4a843] px-3 py-2 text-xs font-black text-[#090b0f]
+                      transition-colors hover:bg-[#f0d58a]">
                     Continuar el pago
                   </a>
                 )}
@@ -253,8 +253,8 @@ export function HistorialRecargas({ version = 0 }: HistorialRecargasProps) {
               type="button"
               onClick={cargarMas}
               disabled={cargandoMas}
-              className="w-full rounded-xl border border-white/15 bg-[#330A10]/60 px-4 py-2 text-sm
-                text-white transition-colors hover:bg-[#4D0F18] disabled:opacity-50">
+              className="w-full rounded-xl border border-[#d4a843]/20 bg-[#161b26]/60 px-4 py-2 text-sm
+                text-white transition-colors hover:bg-[#1c2230] disabled:opacity-50">
               {cargandoMas ? "Cargando..." : "Cargar más"}
             </button>
           )}

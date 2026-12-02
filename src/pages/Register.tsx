@@ -1,8 +1,7 @@
-import { useNavigate } from "react-router-dom";
+import { Link } from "react-router-dom";
 
-import { AuthView } from "@/features/auth/AuthView";
+import { AuthPanel } from "@/components/auth/AuthPanel";
 import { RegisterForm } from "@/features/auth/components/RegisterForm";
-import { RegistroCerrado } from "@/features/auth/components/RegistroCerrado";
 import { useRegistro, PREFIXES, onlyDigits } from "../hooks/useRegistro";
 import { GoogleButton } from "@/features/auth/components/GoogleButton";
 import { entrarConGoogle } from "../hooks/useGoogle";
@@ -19,7 +18,6 @@ const TIPOS_DE_NEGOCIO = [
 
 // Registro de clientes nuevos. La lógica vive en `useRegistro`; esta página solo la pinta.
 export function Register() {
-  const navigate = useNavigate();
   const returnTo = useReturnTo();
   const {
     form,
@@ -34,17 +32,28 @@ export function Register() {
 
   const loginTo = conReturnTo("/login", returnTo);
 
+  // El registro público está apagado en el panel: se dice y se ofrece entrar.
   if (!features.registroPublicoEnabled) {
-    return <RegistroCerrado loginTo={loginTo} />;
+    return (
+      <AuthPanel view="register" titulo="Registro cerrado" subtitulo="" loginTo={loginTo}>
+        <div className="space-y-4">
+          <p className="text-sm text-muted-foreground leading-relaxed">
+            Por ahora no estamos aceptando cuentas nuevas desde la web. Si ya tienes cuenta,
+            puedes iniciar sesión con normalidad.
+          </p>
+          <Link
+            to={loginTo}
+            className="block w-full py-3 rounded-xl text-center text-sm font-bold font-display uppercase tracking-wider"
+            style={{ background: "linear-gradient(135deg,#d4a843,#a07020)", color: "#0a0c10" }}>
+            Iniciar sesión
+          </Link>
+        </div>
+      </AuthPanel>
+    );
   }
 
   return (
-    <AuthView
-      mode="register"
-      allowRegister
-      onModeChange={(m) => {
-        if (m === "login") navigate(loginTo);
-      }}>
+    <AuthPanel view="register" loginTo={loginTo}>
       <RegisterForm
         values={form}
         onChange={(campo, valor) =>
@@ -59,6 +68,6 @@ export function Register() {
         isSubmitting={loading}
       />
       <GoogleButton onClick={() => entrarConGoogle(returnTo)} />
-    </AuthView>
+    </AuthPanel>
   );
 }

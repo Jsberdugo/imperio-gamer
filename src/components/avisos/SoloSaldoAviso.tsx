@@ -56,7 +56,7 @@ export function SoloSaldoAviso({
   if (alcanza) {
     // Alcanza: solo se aclara con qué se paga, sin alarma.
     return (
-      <div className="rounded-xl border border-white/10 bg-black/20 p-3 flex items-start gap-2">
+      <div className="rounded-xl border border-[#d4a843]/15 bg-black/20 p-3 flex items-start gap-2">
         <Wallet className="w-4 h-4 text-white/60 shrink-0 mt-0.5" />
         <p className="text-white/70 text-sm">
           Esta compra se paga con tu saldo.
@@ -80,7 +80,7 @@ export function SoloSaldoAviso({
           {recargaDisponible && (
             <Link
               to="/recharge"
-              className="inline-block mt-3 rounded-lg bg-[#FFD700] px-4 py-2 font-bold text-[#1A0407] text-sm font-medium"
+              className="inline-block mt-3 rounded-lg bg-[#d4a843] px-4 py-2 font-bold text-[#090b0f] text-sm font-medium"
             >
               Recargar saldo
             </Link>

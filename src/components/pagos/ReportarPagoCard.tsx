@@ -62,9 +62,9 @@ export function ReportarPagoCard() {
   if (publicados.length === 0) return null;
 
   return (
-    <div className="bg-[#220409] p-6 rounded-xl border border-border/50 mb-6">
+    <div className="bg-[#10141c] p-6 rounded-xl border border-border/50 mb-6">
       <div className="flex items-center gap-2 mb-1">
-        <Building2 className="w-5 h-5 text-[#FFD700]" />
+        <Building2 className="w-5 h-5 text-[#d4a843]" />
         <h3 className="text-white text-lg font-semibold">
           Ya pagué por otro medio
         </h3>
@@ -105,13 +105,13 @@ export function ReportarPagoCard() {
               onClick={() => setDestinoId(elegido ? null : d.id)}
               className={`text-left p-4 rounded-lg border transition-all ${
                 elegido
-                  ? "border-[#FFD700] bg-[#FFD700]/10"
-                  : "border-border/50 bg-[#1A0407] hover:border-[#FFD700]/50"
+                  ? "border-[#d4a843] bg-[#d4a843]/10"
+                  : "border-border/50 bg-[#090b0f] hover:border-[#d4a843]/50"
               }`}
             >
               <div className="flex items-start justify-between gap-2">
                 <span className="text-white font-medium">{d.nombre}</span>
-                {elegido && <Check className="w-4 h-4 text-[#FFD700] shrink-0" />}
+                {elegido && <Check className="w-4 h-4 text-[#d4a843] shrink-0" />}
               </div>
               <div className="flex flex-wrap gap-1.5 mt-2">
                 {d.moneda && (
@@ -146,7 +146,7 @@ export function ReportarPagoCard() {
       ) : (
         <>
           {/* --------------------------------------- datos de la cuenta */}
-          <div className="p-4 rounded-lg bg-[#1A0407] border border-border/50 mb-5">
+          <div className="p-4 rounded-lg bg-[#090b0f] border border-border/50 mb-5">
             {destino.red && (
               <div className="mb-3 p-3 rounded border border-yellow-500/40 bg-yellow-500/10 flex items-start gap-2">
                 <AlertTriangle className="w-4 h-4 text-yellow-400 shrink-0 mt-0.5" />
@@ -202,7 +202,7 @@ export function ReportarPagoCard() {
                 value={monto}
                 onChange={(e) => setMonto(e.target.value)}
                 placeholder="0.00"
-                className="w-full px-4 py-3 bg-[#1A0407] border border-border/50 rounded-lg text-white"
+                className="w-full px-4 py-3 bg-[#090b0f] border border-border/50 rounded-lg text-white"
               />
               {(min > 0 || max > 0) && (
                 <p className="text-xs text-muted-foreground mt-1">
@@ -221,7 +221,7 @@ export function ReportarPagoCard() {
                 onChange={(e) => setReferencia(e.target.value)}
                 placeholder="Nº de transferencia"
                 maxLength={64}
-                className="w-full px-4 py-3 bg-[#1A0407] border border-border/50 rounded-lg text-white font-mono"
+                className="w-full px-4 py-3 bg-[#090b0f] border border-border/50 rounded-lg text-white font-mono"
               />
             </div>
 
@@ -233,7 +233,7 @@ export function ReportarPagoCard() {
                 type="date"
                 value={fechaPago}
                 onChange={(e) => setFechaPago(e.target.value)}
-                className="w-full px-4 py-3 bg-[#1A0407] border border-border/50 rounded-lg text-white"
+                className="w-full px-4 py-3 bg-[#090b0f] border border-border/50 rounded-lg text-white"
               />
             </div>
 
@@ -244,7 +244,7 @@ export function ReportarPagoCard() {
               <button
                 type="button"
                 onClick={() => fileRef.current?.click()}
-                className="w-full px-4 py-3 bg-[#1A0407] border border-dashed border-border/50 rounded-lg text-left flex items-center gap-2 hover:border-[#FFD700]/50"
+                className="w-full px-4 py-3 bg-[#090b0f] border border-dashed border-border/50 rounded-lg text-left flex items-center gap-2 hover:border-[#d4a843]/50"
               >
                 <Upload className="w-4 h-4 text-muted-foreground shrink-0" />
                 <span className="text-sm text-white truncate">
@@ -282,7 +282,7 @@ export function ReportarPagoCard() {
               onChange={(e) => setNota(e.target.value)}
               rows={2}
               maxLength={500}
-              className="w-full px-4 py-3 bg-[#1A0407] border border-border/50 rounded-lg text-white text-sm"
+              className="w-full px-4 py-3 bg-[#090b0f] border border-border/50 rounded-lg text-white text-sm"
               placeholder="Ej: lo pagué desde la cuenta de un familiar"
             />
           </div>
@@ -299,7 +299,7 @@ export function ReportarPagoCard() {
             type="button"
             disabled={!!problema || enviando}
             onClick={() => void enviar()}
-            className="w-full mt-4 bg-[#FFD700] disabled:bg-[#FFD700]/40 disabled:cursor-not-allowed font-bold text-[#1A0407] p-4 rounded-lg font-medium"
+            className="w-full mt-4 bg-[#d4a843] disabled:bg-[#d4a843]/40 disabled:cursor-not-allowed font-bold text-[#090b0f] p-4 rounded-lg font-medium"
           >
             {enviando ? "Enviando…" : "Reportar el pago"}
           </button>
@@ -330,7 +330,7 @@ export function ReportarPagoCard() {
                 {mios.map((p) => (
                   <div
                     key={p.id}
-                    className="p-3 rounded-lg bg-[#1A0407] border border-border/50"
+                    className="p-3 rounded-lg bg-[#090b0f] border border-border/50"
                   >
                     <div className="flex items-start justify-between gap-2 flex-wrap">
                       <div className="text-sm">

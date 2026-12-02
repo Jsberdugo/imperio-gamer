@@ -1,6 +1,7 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { RedesSociales } from '@/components/RedesSociales';
+import { Logo } from '@/components/layout/Header';
 
 interface FooterProps {
   /** Solo con sesión iniciada se ofrece el panel de cliente. */
@@ -19,7 +20,7 @@ interface FooterProps {
   hasRedes?: boolean;
 }
 
-const linkClass = 'hover:text-[#FFD700] transition-colors';
+const linkClass = 'hover:text-[#d4a843] transition-colors';
 
 export const Footer: React.FC<FooterProps> = ({
   isAuthenticated,
@@ -31,17 +32,11 @@ export const Footer: React.FC<FooterProps> = ({
   hasRedes = false
 }) => {
   return (
-    <footer className="border-t border-white/10 bg-[#140205] py-12 px-4 sm:px-6 lg:px-8 mt-12">
+    <footer className="border-t border-[#d4a843]/15 bg-[#090b0f]/90 backdrop-blur py-12 px-4 sm:px-6 lg:px-8 mt-12">
       <div className="max-w-7xl mx-auto grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 mb-8">
         <div className="space-y-3">
-          <Link to="/" className="flex items-center gap-2">
-      <img
-        src="https://imagedelivery.net/mdYNjHMfu0qYk6YLCukv2Q/85916d89-a3bb-4d63-754b-c54c16b45b00/public"
-        alt="Gamer Vault"
-        className="h-24 w-auto"
-      />
-          </Link>
-          <p className="text-xs text-[#E2E8F0]/70 leading-relaxed">
+          <Logo nombreSiempre />
+          <p className="text-xs text-[#f0ede6]/70 leading-relaxed">
             {showDirectCatalog
               ? 'Pines digitales y recargas directas de videojuegos.'
               : 'Pines digitales de videojuegos.'}
@@ -52,7 +47,7 @@ export const Footer: React.FC<FooterProps> = ({
           <h4 className="text-xs font-bold text-white uppercase tracking-wider mb-3">
             Tienda
           </h4>
-          <ul className="space-y-2 text-xs text-[#E2E8F0]/70">
+          <ul className="space-y-2 text-xs text-[#f0ede6]/70">
             <li>
               <Link to="/catalog" className={linkClass}>
                 Pines digitales
@@ -75,7 +70,7 @@ export const Footer: React.FC<FooterProps> = ({
             {showWholesale && (
               <li>
                 <Link to="/mayorista" className={linkClass}>
-                  Solicitud mayorista
+                  Ser distribuidor
                 </Link>
               </li>
             )}
@@ -87,7 +82,7 @@ export const Footer: React.FC<FooterProps> = ({
             <h4 className="text-xs font-bold text-white uppercase tracking-wider mb-3">
               Mi cuenta
             </h4>
-            <ul className="space-y-2 text-xs text-[#E2E8F0]/70">
+            <ul className="space-y-2 text-xs text-[#f0ede6]/70">
               <li>
                 <Link to="/profile" className={linkClass}>
                   Mi perfil
@@ -120,7 +115,7 @@ export const Footer: React.FC<FooterProps> = ({
                   href={whatsappUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-block px-4 py-2 rounded-xl bg-[#330A10] border border-[#FFD700]/30 text-xs font-bold text-[#FFD700] hover:bg-[#4D0F18] transition-colors"
+                  className="inline-block px-4 py-2 rounded-xl bg-[#161b26] border border-[#d4a843]/30 text-xs font-bold text-[#d4a843] hover:bg-[#1c2230] transition-colors"
                 >
                   WhatsApp
                 </a>
@@ -133,8 +128,8 @@ export const Footer: React.FC<FooterProps> = ({
         )}
       </div>
 
-      <div className="max-w-7xl mx-auto pt-6 border-t border-white/5 text-[11px] text-[#E2E8F0]/50">
-        <p>© {new Date().getFullYear()} GAMER VAULT. Todos los derechos reservados.</p>
+      <div className="max-w-7xl mx-auto pt-6 border-t border-white/5 text-[11px] text-[#f0ede6]/50">
+        <p>© {new Date().getFullYear()} IMPERIO GAMER. Todos los derechos reservados.</p>
       </div>
     </footer>
   );

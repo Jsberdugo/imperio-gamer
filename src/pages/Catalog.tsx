@@ -2,7 +2,7 @@ import { useMemo, useState } from "react";
 import { useNavigate } from "react-router-dom";
 
 import type { Product as ProductoVista } from "@/types";
-import { PinsCatalogView } from "@/features/catalog/PinsCatalogView";
+import { CatalogSection } from "@/components/catalogo/CatalogSection";
 import { CatalogError } from "@/features/catalog/components/CatalogError";
 import { hayOfertas, juegoAProducto } from "@/features/catalog/juegoAProducto";
 import { useAhora } from "../components/ofertas/OfertaUI";
@@ -61,14 +61,17 @@ export const Catalog = () => {
   };
 
   return (
-    <PinsCatalogView
+    <CatalogSection
+      titulo="Catálogo de pines digitales"
+      tipo="pins"
       products={productos}
       searchQuery={busqueda}
       onSearchChange={setBusqueda}
       onSelectProduct={irAlJuego}
-      onBackToHome={() => navigate("/")}
+      placeholder="Buscar juego o paquete"
       isLoading={cargando}
       errorSlot={error ? <CatalogError message={error} onRetry={reintentar} /> : undefined}
+      vacio="Sin pines disponibles"
     />
   );
 };

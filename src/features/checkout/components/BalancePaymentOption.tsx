@@ -36,17 +36,17 @@ export const BalancePaymentOption: React.FC<BalancePaymentOptionProps> = ({
       }}
       className={`p-3.5 rounded-2xl border cursor-pointer transition-all flex items-start gap-3 ${
         isSelected
-          ? 'bg-[#400D15] border-[#FFD700] shadow-[0_0_15px_rgba(255,215,0,0.25)]'
-          : 'bg-[#2B070C] border-white/15 hover:border-white/30'
+          ? 'bg-[#1c2230] border-[#d4a843] shadow-[0_0_15px_rgba(212,168,67,0.25)]'
+          : 'bg-[#10141c] border-[#d4a843]/20 hover:border-white/30'
       }`}
     >
-      <div className="w-8 h-8 rounded-xl bg-[#FFD700]/15 flex items-center justify-center shrink-0 mt-0.5">
-        <Wallet className="w-4 h-4 text-[#FFD700]" />
+      <div className="w-8 h-8 rounded-xl bg-[#d4a843]/15 flex items-center justify-center shrink-0 mt-0.5">
+        <Wallet className="w-4 h-4 text-[#d4a843]" />
       </div>
       <div className="flex-1">
         <p className="text-xs font-bold text-white">Saldo de la tienda</p>
         {balanceLabel && (
-          <p className="text-xs font-mono font-bold text-[#FFD700] mt-0.5">
+          <p className="text-xs font-mono font-bold text-[#d4a843] mt-0.5">
             Disponible: {balanceLabel}
           </p>
         )}

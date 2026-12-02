@@ -50,7 +50,7 @@ export const AuthForm: React.FC<AuthFormProps> = ({
           Usuario o correo *
         </label>
         <div className={fieldBox}>
-          <User className="w-4 h-4 text-[#FFD700] shrink-0" />
+          <User className="w-4 h-4 text-[#d4a843] shrink-0" />
           {/* type="text" y no "email": con email el navegador rechaza un nombre de usuario. */}
           <input
             id="auth-username"
@@ -68,7 +68,7 @@ export const AuthForm: React.FC<AuthFormProps> = ({
           Contraseña *
         </label>
         <div className={fieldBox}>
-          <Lock className="w-4 h-4 text-[#E2E8F0]/70 shrink-0" />
+          <Lock className="w-4 h-4 text-[#f0ede6]/70 shrink-0" />
           <input
             id="auth-password"
             type="password"
@@ -81,18 +81,18 @@ export const AuthForm: React.FC<AuthFormProps> = ({
       </div>
 
       <div className="flex items-center justify-between gap-3 flex-wrap">
-        <label htmlFor="auth-remember" className="flex items-center gap-2 text-xs text-[#E2E8F0]/80 cursor-pointer">
+        <label htmlFor="auth-remember" className="flex items-center gap-2 text-xs text-[#f0ede6]/80 cursor-pointer">
           <input
             id="auth-remember"
             type="checkbox"
             checked={values.remember}
             onChange={(e) => onRememberChange(e.target.checked)}
-            className="w-4 h-4 accent-[#FFD700]"
+            className="w-4 h-4 accent-[#d4a843]"
           />
           Recuérdame
         </label>
 
-        <Link to={forgotPasswordTo} className="text-xs text-[#FFD700] hover:underline">
+        <Link to={forgotPasswordTo} className="text-xs text-[#d4a843] hover:underline">
           ¿Olvidaste tu clave?
         </Link>
       </div>

@@ -46,7 +46,7 @@ export const PaymentMethodSelector: React.FC<PaymentMethodSelectorProps> = ({
 
   return (
     <div className="space-y-2">
-      <span className="text-xs font-bold text-white block">
+      <span className="text-xs font-semibold uppercase tracking-widest text-muted-foreground block">
         {step ? `${step}. ` : ''}Método de pago
       </span>
 

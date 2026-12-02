@@ -31,7 +31,7 @@ function linkify(text: string): ReactNode[] {
         href={href}
         target="_blank"
         rel="noopener noreferrer"
-        className="text-[#FFD700] underline underline-offset-2 hover:opacity-90 break-all"
+        className="text-[#d4a843] underline underline-offset-2 hover:opacity-90 break-all"
       >
         {raw}
       </a>
@@ -56,7 +56,7 @@ export const PurchaseInstructions: React.FC<PurchaseInstructionsProps> = ({ text
   const lines = (text ?? '').split(/\r?\n/);
 
   return (
-    <div className="p-4 rounded-2xl bg-[#1A0407] border border-[#FFD700]/30 text-xs text-[#E2E8F0]/80 space-y-2">
+    <div className="p-4 rounded-2xl bg-[#090b0f] border border-[#d4a843]/30 text-xs text-[#f0ede6]/80 space-y-2">
       <p className="font-bold text-white">Instrucciones</p>
       {isLoading ? (
         <p>Cargando...</p>

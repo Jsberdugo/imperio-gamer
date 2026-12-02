@@ -20,22 +20,22 @@ export const DenominationOption: React.FC<DenominationOptionProps> = ({
       aria-pressed={isSelected}
       className={`p-3 rounded-xl text-left border transition-all relative flex flex-col justify-between disabled:opacity-40 disabled:cursor-not-allowed ${
         isSelected
-          ? 'bg-[#4D0F18] border-[#FFD700] shadow-[0_0_12px_rgba(255,215,0,0.3)]'
-          : 'bg-[#2B070C] border-white/10 hover:border-white/30 text-[#E2E8F0]'
+          ? 'bg-[#1c2230] border-[#d4a843] shadow-[0_0_12px_rgba(212,168,67,0.3)]'
+          : 'bg-[#10141c] border-[#d4a843]/15 hover:border-white/30 text-[#f0ede6]'
       }`}
     >
       {denom.offerLabel && (
-        <span className="absolute -top-2 right-2 max-w-[90%] truncate px-1.5 py-0.5 rounded bg-[#FFD700] text-[#1A0407] text-[9px] font-black uppercase shadow">
+        <span className="absolute -top-2 right-2 max-w-[90%] truncate px-1.5 py-0.5 rounded bg-[#d4a843] text-[#090b0f] text-[9px] font-black uppercase shadow">
           {denom.offerLabel}
         </span>
       )}
       <p className="text-xs font-bold text-white line-clamp-2">{denom.name}</p>
       <div className="mt-2 flex flex-wrap items-baseline justify-between gap-x-2">
-        <span className="text-xs font-mono font-black text-[#FFD700]">
+        <span className="text-xs font-mono font-black text-[#d4a843]">
           {denom.price}
         </span>
         {denom.listPrice && (
-          <span className="text-[10px] text-[#E2E8F0]/40 line-through font-mono">
+          <span className="text-[10px] text-[#f0ede6]/40 line-through font-mono">
             {denom.listPrice}
           </span>
         )}

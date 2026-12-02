@@ -48,7 +48,7 @@ function FlagImg({ iso2, title }: { iso2: string; title?: string }) {
       loading="lazy"
       alt=""
       title={title}
-      className="rounded-sm border border-white/10"
+      className="rounded-sm border border-[#d4a843]/15"
     />
   );
 }
@@ -79,7 +79,7 @@ export const RegisterForm: React.FC<RegisterFormProps> = ({
           Nombre de usuario o de tu negocio *
         </label>
         <div className={fieldBox}>
-          <User className="w-4 h-4 text-[#FFD700] shrink-0" />
+          <User className="w-4 h-4 text-[#d4a843] shrink-0" />
           <input
             id="reg-company"
             type="text"
@@ -97,7 +97,7 @@ export const RegisterForm: React.FC<RegisterFormProps> = ({
           Tipo de negocio *
         </label>
         <div className={fieldBox}>
-          <Building className="w-4 h-4 text-[#FFD700] shrink-0" />
+          <Building className="w-4 h-4 text-[#d4a843] shrink-0" />
           <select
             id="reg-business"
             required
@@ -122,7 +122,7 @@ export const RegisterForm: React.FC<RegisterFormProps> = ({
           Correo electrónico *
         </label>
         <div className={fieldBox}>
-          <Mail className="w-4 h-4 text-[#E2E8F0]/70 shrink-0" />
+          <Mail className="w-4 h-4 text-[#f0ede6]/70 shrink-0" />
           <input
             id="reg-email"
             type="email"
@@ -161,7 +161,7 @@ export const RegisterForm: React.FC<RegisterFormProps> = ({
           </div>
 
           <div className={`${fieldBox} flex-1`}>
-            <Phone className="w-4 h-4 text-[#E2E8F0]/70 shrink-0" />
+            <Phone className="w-4 h-4 text-[#f0ede6]/70 shrink-0" />
             <input
               id="reg-phone"
               type="tel"
@@ -173,9 +173,9 @@ export const RegisterForm: React.FC<RegisterFormProps> = ({
             />
           </div>
         </div>
-        <p className="text-[11px] text-[#E2E8F0]/60 mt-1">
+        <p className="text-[11px] text-[#f0ede6]/60 mt-1">
           Se guardará como:{' '}
-          <span className="font-mono text-[#FFD700]">{phonePreview || '—'}</span>
+          <span className="font-mono text-[#d4a843]">{phonePreview || '—'}</span>
         </p>
       </div>
 
@@ -185,7 +185,7 @@ export const RegisterForm: React.FC<RegisterFormProps> = ({
             Contraseña *
           </label>
           <div className={fieldBox}>
-            <Lock className="w-4 h-4 text-[#E2E8F0]/70 shrink-0" />
+            <Lock className="w-4 h-4 text-[#f0ede6]/70 shrink-0" />
             <input
               id="reg-password"
               type="password"
@@ -203,7 +203,7 @@ export const RegisterForm: React.FC<RegisterFormProps> = ({
             Confirmar contraseña *
           </label>
           <div className={fieldBox}>
-            <Lock className="w-4 h-4 text-[#E2E8F0]/70 shrink-0" />
+            <Lock className="w-4 h-4 text-[#f0ede6]/70 shrink-0" />
             <input
               id="reg-confirm"
               type="password"

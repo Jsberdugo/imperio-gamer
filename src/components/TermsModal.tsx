@@ -1,3 +1,4 @@
+// 🔌 PENDIENTE: el texto legal es el de GamerVault (gamervaultlatam.com). Falta el de Imperio.
 import React, { useEffect, useMemo } from "react";
 import { X } from "lucide-react";
 
@@ -224,12 +225,12 @@ const TermsModal: React.FC<Props> = ({ open, onClose }) => {
   return (
     <div className="fixed inset-0 z-[300] flex items-start justify-center p-4 md:p-12">
       <div
-        className="fixed inset-0 bg-[#1A0407]/80 backdrop-blur-sm"
+        className="fixed inset-0 bg-[#090b0f]/80 backdrop-blur-sm"
         onClick={onClose}
       />
 
-      <div className="relative w-full max-w-4xl bg-[#1A0407] border border-[#FFD700]/20 rounded-2xl shadow-xl overflow-hidden">
-        <div className="p-4 sm:p-5 border-b border-[#FFD700]/20 flex items-center justify-between gap-3">
+      <div className="relative w-full max-w-4xl bg-[#090b0f] border border-[#d4a843]/20 rounded-2xl shadow-xl overflow-hidden">
+        <div className="p-4 sm:p-5 border-b border-[#d4a843]/20 flex items-center justify-between gap-3">
           <div className="min-w-0">
             <h3 className="text-white text-base sm:text-lg font-semibold truncate">
               Términos y condiciones
@@ -242,7 +243,7 @@ const TermsModal: React.FC<Props> = ({ open, onClose }) => {
           <button
             type="button"
             onClick={onClose}
-            className="inline-flex items-center justify-center h-10 w-10 rounded-xl border border-[#FFD700]/20 hover:bg-[#FFD700]/10 text-white hover:text-[#FFD700] transition-all"
+            className="inline-flex items-center justify-center h-10 w-10 rounded-xl border border-[#d4a843]/20 hover:bg-[#d4a843]/10 text-white hover:text-[#d4a843] transition-all"
             aria-label="Cerrar"
             title="Cerrar">
             <X className="h-5 w-5" />
@@ -302,7 +303,7 @@ const TermsModal: React.FC<Props> = ({ open, onClose }) => {
                 return (
                   <section
                     key={idx}
-                    className="rounded-xl border border-white/10 bg-[#1A0407]/30 p-4">
+                    className="rounded-xl border border-[#d4a843]/15 bg-[#090b0f]/30 p-4">
                     <h4 className="text-white font-semibold mb-2">
                       {b.heading}
                     </h4>
@@ -341,7 +342,7 @@ const TermsModal: React.FC<Props> = ({ open, onClose }) => {
               <button
                 type="button"
                 onClick={onClose}
-                className="inline-flex items-center justify-center h-10 rounded-xl px-5 bg-[#FFD700] hover:bg-[#FFF066] font-bold text-[#1A0407] border border-[#FFD700]/20 transition-all">
+                className="inline-flex items-center justify-center h-10 rounded-xl px-5 bg-[#d4a843] hover:bg-[#f0d58a] font-bold text-[#090b0f] border border-[#d4a843]/20 transition-all">
                 Entendido
               </button>
             </div>

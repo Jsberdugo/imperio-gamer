@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { AlertTriangle, ArrowLeft } from "lucide-react";
+import { AlertTriangle } from "lucide-react";
 
 import SelectorCuentaBinance from "../components/pagos/SelectorCuentaBinance";
 import { SoloSaldoAviso } from "../components/avisos/SoloSaldoAviso";
@@ -8,7 +8,8 @@ import PaymentInfo from "../components/purchase/PaymentInfo";
 import { CompraDirectaPanel } from "../components/pagos/CompraDirectaPanel";
 import { HistorialRecargas } from "../components/recargas/HistorialRecargas";
 import { CheckoutForm } from "../features/checkout/components/CheckoutForm";
-import { DirectCatalogView } from "../features/catalog/DirectCatalogView";
+import { CatalogSection } from "../components/catalogo/CatalogSection";
+import { CheckoutCard } from "../components/catalogo/CheckoutCard";
 import { ofertaViva } from "../lib/offers";
 import type { GrupoRecargas } from "../lib/recargasDisplay";
 import type { Denomination } from "../types";
@@ -19,9 +20,9 @@ const claveDe = (g: GrupoRecargas) => g.juego || "__sin_juego__";
 function Panel({ titulo, texto }: { titulo: string; texto: string }) {
   return (
     <div className="mx-auto max-w-3xl px-4 py-10">
-      <div className="rounded-3xl border border-white/10 bg-[#220409] p-8 text-center">
+      <div className="rounded-3xl border border-[#d4a843]/15 bg-[#10141c] p-8 text-center">
         <h2 className="mb-2 text-xl font-bold text-white">{titulo}</h2>
-        <p className="text-sm text-[#E2E8F0]/70">{texto}</p>
+        <p className="text-sm text-[#f0ede6]/70">{texto}</p>
       </div>
     </div>
   );
@@ -72,31 +73,28 @@ export const RecargasDirectas = () => {
     // queda sin saldo, para no cobrar una recarga que no puede entregar.
     <Panel titulo="Sin recargas disponibles" texto="Vuelve a intentar en un rato." />
   ) : !abierto ? (
-    <DirectCatalogView
+    <CatalogSection
+      titulo="Recargas directas por ID"
+      tipo="direct"
       products={c.visibles.map((g) => vista(g))}
       searchQuery={c.busqueda}
       onSearchChange={c.setBusqueda}
+      placeholder="Buscar por juego"
+      vacio="Sin recargas disponibles"
       onSelectProduct={(p) => {
         c.setElegido(null);
         setJuego(p.id);
         window.scrollTo(0, 0);
       }}
-      onBackToHome={() => navigate("/")}
     />
   ) : (
     <div className="mx-auto max-w-3xl px-4 py-8 sm:px-6">
-      <button
-        type="button"
-        onClick={() => {
+      <CheckoutCard
+        titulo="Confirmar recarga"
+        onCerrar={() => {
           c.setElegido(null);
           setJuego(null);
-        }}
-        className="mb-5 flex items-center gap-2 text-sm font-semibold text-[#E2E8F0]/80 hover:text-[#FFD700]">
-        <ArrowLeft className="h-4 w-4" />
-        Elegir otro juego
-      </button>
-
-      <div className="overflow-hidden rounded-3xl border border-[#FFD700]/30 bg-gradient-to-b from-[#2B070C] via-[#220409] to-[#1A0407] shadow-xl">
+        }}>
         <CheckoutForm
           product={vista(abierto)}
           selectedDenominationId={elegido?.id ?? null}
@@ -214,7 +212,7 @@ export const RecargasDirectas = () => {
           }
           confirmLabel="Recargar"
         />
-      </div>
+      </CheckoutCard>
     </div>
   );
 
