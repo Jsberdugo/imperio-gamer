@@ -12,7 +12,7 @@ export const API_URL = (
 // producción y, en su defecto, por el header `X-Tienda` (dev). Esta web es
 // mono-marca: siempre se identifica como GamerVault.
 export const TIENDA_SLUG = (
-  import.meta.env.VITE_TENANT_SLUG || "imperiogamer"
+  import.meta.env.VITE_TENANT_SLUG || "gamervault" // 🔌 PENDIENTE: Imperio usa por ahora el slug de GamerVault
 ).trim();
 
 // Key ÚNICA para el JWT del CLIENTE en este front mayorista
